@@ -1,0 +1,1746 @@
+/* Heirloom Multi-Side 3D Russian Folk Pop-Up Book styles powered by Astryx kolobokTheme tokens */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-body);
+  color: var(--color-text-primary);
+  background-color: var(--book-desk-mid);
+  background-image:
+    radial-gradient(ellipse 72% 62% at 38% 28%, rgba(255, 246, 222, 0.36) 0%, transparent 66%),
+    radial-gradient(ellipse 96% 88% at 50% 50%, transparent 52%, rgba(72, 46, 24, 0.34) 100%),
+    url('../assets/oak-desk.jpg');
+  background-size: cover, cover, cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible keyboard skip link */
+.skip-link {
+  position: fixed;
+  top: -64px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--book-vermilion);
+  color: #FFFDF7;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  transition: top 140ms ease;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 3px solid #FFFDF7;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Main lamp-lit library desk stage */
+.reading-table {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-2) var(--spacing-4) var(--spacing-3);
+  gap: var(--spacing-2);
+  overflow-x: clip;
+}
+
+/* Top Astryx reading desk & camera control panel */
+.desk-toolbar {
+  width: 100%;
+  max-width: 1180px;
+  z-index: 30;
+}
+
+.desk-toolbar-inner {
+  background:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.96) 0%, rgba(248, 239, 220, 0.96) 100%);
+  border: 1px solid rgba(154, 114, 48, 0.45);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  box-shadow:
+    0 6px 20px rgba(56, 34, 16, 0.2),
+    inset 0 1px 0 rgba(255, 254, 249, 0.9);
+}
+
+.desk-brand-title {
+  font-size: clamp(1.38rem, 2vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.desk-brand-meta {
+  white-space: nowrap;
+}
+
+.desk-right-controls {
+  flex-wrap: wrap;
+}
+
+.fold-slider-wrap {
+  min-width: 175px;
+  max-width: 240px;
+}
+
+.fold-slider-label {
+  white-space: nowrap;
+  min-width: 96px;
+}
+
+.fold-slider-track {
+  flex: 1;
+  min-width: 82px;
+}
+
+/* --------------------------------------------------------------------------
+   MULTI-SIDE 3D PHYSICAL BOOK STAGE
+   -------------------------------------------------------------------------- */
+.book-viewport {
+  width: 100%;
+  max-width: 1200px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 94px 28px 26px;
+  perspective: 1850px;
+  perspective-origin: 50% 44%;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.book-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.book-viewport.is-reading-flat {
+  padding-top: 26px;
+  padding-bottom: 24px;
+}
+
+.book-camera-rig {
+  position: relative;
+  width: 100%;
+  max-width: 930px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--cam-pitch, 43deg)) rotateZ(var(--cam-turn, 0deg));
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-viewport.is-dragging .book-camera-rig {
+  transition: none;
+}
+
+/* Soft sunlit contact shadow beneath the hardcover boards */
+.book-desk-shadow {
+  position: absolute;
+  inset: -14px -20px -26px -20px;
+  border-radius: 18px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(52, 31, 14, 0.44) 0%,
+    rgba(52, 31, 14, 0.24) 56%,
+    rgba(52, 31, 14, 0.08) 78%,
+    transparent 92%
+  );
+  transform: translate3d(var(--shadow-shift-x, 0px), 16px, -32px);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* Central stitched linen spine core & draped crimson satin ribbon */
+.book-spine-core {
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%) translateZ(-19px);
+  background-color: var(--book-cover-edge);
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0%, rgba(255, 236, 198, 0.2) 50%, rgba(0, 0, 0, 0.32) 100%),
+    url('../assets/linen-cover.jpg');
+  background-size: cover;
+  border-radius: 5px;
+  box-shadow: 0 6px 14px rgba(42, 24, 10, 0.38);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.book-spine-ribs {
+  position: absolute;
+  inset: 14px 3px;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 46px,
+    rgba(207, 160, 73, 0.4) 46px 48px,
+    rgba(25, 8, 4, 0.5) 48px 52px
+  );
+}
+
+.book-ribbon-3d {
+  position: absolute;
+  left: 50%;
+  bottom: -58px;
+  width: 22px;
+  height: 68px;
+  transform: translateX(-50%) translateZ(4px) rotateX(-16deg);
+  transform-origin: top center;
+  background: linear-gradient(
+    90deg,
+    #6B1A0D 0%,
+    #A62C17 34%,
+    #C43A20 55%,
+    #7B1E10 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 10px 14px rgba(8, 3, 1, 0.55);
+}
+
+/* Two-wing hinged book assembly */
+.book-wings-assembly {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 448px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.book-wing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: visible;
+}
+
+.book-wing--left {
+  transform-origin: right center;
+  transform: rotateY(calc(var(--wing-tilt, 7) * 1deg));
+}
+
+.book-wing--right {
+  transform-origin: left center;
+  transform: rotateY(calc(var(--wing-tilt, 7) * -1deg));
+}
+
+/* Warm woven crimson-terracotta bookcloth hardcover boards overhanging each page stack */
+.wing-hardcover {
+  position: absolute;
+  top: -11px;
+  bottom: -11px;
+  background-color: var(--book-cover-crimson);
+  background-image:
+    linear-gradient(155deg, rgba(255, 238, 198, 0.2) 0%, transparent 48%, rgba(45, 14, 6, 0.26) 100%),
+    url('../assets/linen-cover.jpg');
+  background-size: cover;
+  border: 1.5px solid #571A0C;
+  transform: translateZ(-19px);
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 0 3px rgba(228, 184, 90, 0.34);
+  pointer-events: none;
+}
+
+.wing-hardcover--left {
+  left: -12px;
+  right: 0;
+  border-radius: 10px 0 0 10px;
+}
+
+.wing-hardcover--right {
+  left: 0;
+  right: -12px;
+  border-radius: 0 10px 10px 0;
+}
+
+/* 5px thick 3D morocco board bevel rims */
+.cover-edge-wall {
+  position: absolute;
+  background: linear-gradient(180deg, #52170D 0%, #2B0A05 100%);
+  pointer-events: none;
+}
+
+.cover-edge-wall--front {
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  transform-origin: 50% 0%;
+  transform: rotateX(-90deg);
+}
+
+.cover-edge-wall--top {
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+}
+
+.cover-edge-wall--left {
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 6px;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+
+.cover-edge-wall--right {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 6px;
+  transform-origin: 0% 50%;
+  transform: rotateY(90deg);
+}
+
+/* Embossed antique gold foil corner ornaments on hardcover boards */
+.cover-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--book-gold-foil);
+  opacity: 0.78;
+}
+
+.cover-corner--tl {
+  top: 5px;
+  left: 5px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 4px 0 0 0;
+}
+
+.cover-corner--tr {
+  top: 5px;
+  right: 5px;
+  border-left: none;
+  border-bottom: none;
+  border-radius: 0 4px 0 0;
+}
+
+.cover-corner--bl {
+  bottom: 5px;
+  left: 5px;
+  border-right: none;
+  border-top: none;
+  border-radius: 0 0 0 4px;
+}
+
+.cover-corner--br {
+  bottom: 5px;
+  right: 5px;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 4px 0;
+}
+
+/* TRUE 3D GILDED PAPER BLOCK WALLS (18px thick stacked cream sheets on all outer sides!) */
+.wing-block-wall {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--book-paper-edge);
+}
+
+.wing-block-wall--front {
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 18px;
+  transform-origin: 50% 0%;
+  transform: rotateX(-90deg);
+  background-image:
+    linear-gradient(90deg, rgba(46, 32, 20, 0.24) 0%, transparent 8%, transparent 92%, rgba(46, 32, 20, 0.24) 100%),
+    repeating-linear-gradient(
+      180deg,
+      #EAD8B6 0 1.5px,
+      #C5AC82 1.5px 3px
+    );
+  border-top: 1px solid rgba(70, 51, 37, 0.35);
+  border-bottom: 1px solid rgba(70, 51, 37, 0.45);
+}
+
+.wing-block-wall--top {
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 18px;
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  background-image:
+    linear-gradient(180deg, rgba(207, 160, 73, 0.34), rgba(164, 128, 72, 0.25)),
+    repeating-linear-gradient(
+      180deg,
+      #E4CFA6 0 1.5px,
+      #BCA072 1.5px 3px
+    );
+  border-top: 1px solid rgba(70, 51, 37, 0.4);
+}
+
+.wing-block-wall--left {
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 18px;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+  background-image:
+    linear-gradient(180deg, rgba(46, 32, 20, 0.22) 0%, transparent 10%, transparent 90%, rgba(46, 32, 20, 0.25) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #EAD8B6 0 1.5px,
+      #C0A579 1.5px 3px
+    );
+  border-left: 1px solid rgba(70, 51, 37, 0.45);
+}
+
+.wing-block-wall--right {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 18px;
+  transform-origin: 0% 50%;
+  transform: rotateY(90deg);
+  background-image:
+    linear-gradient(180deg, rgba(46, 32, 20, 0.22) 0%, transparent 10%, transparent 90%, rgba(46, 32, 20, 0.25) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #EAD8B6 0 1.5px,
+      #C0A579 1.5px 3px
+    );
+  border-right: 1px solid rgba(70, 51, 37, 0.45);
+}
+
+/* Open laid cotton-rag parchment book sheet */
+.sheet {
+  position: relative;
+  flex: 1;
+  padding: 24px 26px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background-color: var(--book-paper);
+  background-image: url('../assets/parchment-paper.jpg');
+  background-size: 460px 460px;
+  border: 1px solid rgba(70, 51, 37, 0.48);
+  transform: translateZ(0.5px);
+  transform-style: preserve-3d;
+  overflow: visible;
+  user-select: text;
+}
+
+.sheet--left {
+  padding-right: 30px;
+  border-right: 1px solid rgba(45, 29, 18, 0.35);
+  border-radius: 5px 0 0 5px;
+  box-shadow:
+    inset -28px 0 34px -10px rgba(37, 25, 16, 0.26),
+    inset 12px 0 22px -12px rgba(70, 51, 37, 0.14);
+}
+
+.sheet--right {
+  padding-left: 30px;
+  border-left: none;
+  border-radius: 0 5px 5px 0;
+  box-shadow:
+    inset 28px 0 34px -10px rgba(37, 25, 16, 0.24),
+    inset -12px 0 22px -12px rgba(70, 51, 37, 0.14);
+}
+
+/* Subtle antique running header across top of each open sheet */
+.sheet-running-head {
+  position: absolute;
+  top: 10px;
+  left: 26px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(90, 70, 56, 0.72);
+  border-bottom: 1px solid rgba(154, 114, 48, 0.24);
+  padding-bottom: 4px;
+  pointer-events: none;
+}
+
+.sheet-running-head--right {
+  justify-content: flex-end;
+}
+
+.sheet-running-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--book-gold-muted);
+}
+
+.page-inner {
+  width: 100%;
+  transform-style: preserve-3d;
+  overflow: visible;
+  padding-top: 10px;
+}
+
+.page-inner--cover {
+  min-height: 410px;
+  padding: var(--spacing-2);
+}
+
+.folio-number {
+  position: absolute;
+  bottom: 10px;
+  font-family: var(--font-family-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--book-ink-muted);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.folio-number--left {
+  left: 24px;
+}
+
+.folio-number--right {
+  right: 24px;
+}
+
+/* Tactile curling paper corner button to flip spreads directly from the book edge */
+.page-corner-peel {
+  position: absolute;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translateZ(3px);
+  z-index: 15;
+}
+
+.page-corner-peel--next {
+  right: 0;
+  background: linear-gradient(
+    315deg,
+    rgba(37, 25, 16, 0.22) 0%,
+    rgba(220, 198, 162, 0.92) 48%,
+    transparent 51%
+  );
+  border-radius: 0 0 5px 0;
+  transition: width 180ms ease, height 180ms ease;
+}
+
+.page-corner-peel--prev {
+  left: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(37, 25, 16, 0.22) 0%,
+    rgba(220, 198, 162, 0.92) 48%,
+    transparent 51%
+  );
+  border-radius: 0 0 0 5px;
+  transition: width 180ms ease, height 180ms ease;
+}
+
+.page-corner-peel:hover,
+.page-corner-peel:focus-visible {
+  width: 48px;
+  height: 48px;
+}
+
+.page-corner-peel:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* --------------------------------------------------------------------------
+   3D TURNING LEAF OVERLAY (sweeps across the spine on page turn)
+   -------------------------------------------------------------------------- */
+.turning-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.turning-leaf--next {
+  left: 50%;
+  transform-origin: left center;
+  animation: leafTurnNext 540ms cubic-bezier(0.42, 0.04, 0.32, 1) forwards;
+}
+
+.turning-leaf--prev {
+  left: 0;
+  transform-origin: right center;
+  animation: leafTurnPrev 540ms cubic-bezier(0.42, 0.04, 0.32, 1) forwards;
+}
+
+.turning-leaf-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(70, 51, 37, 0.48);
+  backface-visibility: hidden;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: inset 0 0 0 12px rgba(251, 244, 228, 0.35);
+}
+
+.turning-leaf--prev .turning-leaf-face {
+  border-radius: 5px 2px 2px 5px;
+}
+
+.turning-leaf-face--front {
+  background-color: var(--book-paper);
+  background-image:
+    linear-gradient(90deg, rgba(37, 25, 16, 0.24) 0%, transparent 16%, rgba(255, 252, 244, 0.38) 65%, rgba(37, 25, 16, 0.14) 100%),
+    url('../assets/parchment-paper.jpg');
+  background-size: cover, 460px 460px;
+}
+
+.turning-leaf-face--back {
+  transform: rotateY(180deg);
+  background-color: var(--book-paper);
+  background-image:
+    linear-gradient(270deg, rgba(37, 25, 16, 0.24) 0%, transparent 16%, rgba(255, 252, 244, 0.38) 65%, rgba(37, 25, 16, 0.14) 100%),
+    url('../assets/parchment-paper.jpg');
+  background-size: cover, 460px 460px;
+}
+
+/* Wing-clearing 3D arc so turning parchment never clips tilted left/right wings */
+@keyframes leafTurnNext {
+  0% {
+    transform: translateZ(14px) rotateY(calc(var(--wing-tilt, 7) * -1deg));
+  }
+  48% {
+    transform: translateZ(46px) rotateY(-90deg);
+  }
+  100% {
+    transform: translateZ(14px) rotateY(calc(-180deg + var(--wing-tilt, 7) * 1deg));
+  }
+}
+
+@keyframes leafTurnPrev {
+  0% {
+    transform: translateZ(14px) rotateY(calc(var(--wing-tilt, 7) * 1deg));
+  }
+  48% {
+    transform: translateZ(46px) rotateY(90deg);
+  }
+  100% {
+    transform: translateZ(14px) rotateY(calc(180deg - var(--wing-tilt, 7) * 1deg));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3D PAPER-ENGINEERED POP-UP DIORAMA STAGE (DOUBLE-SIDED + V-FOLD STRUTS)
+   -------------------------------------------------------------------------- */
+.diorama-assembly {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.popup-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 420 / 260;
+  margin: 0;
+  border-radius: 4px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.popup-stage--compact {
+  aspect-ratio: 380 / 206;
+}
+
+/* Watercolor ground sheet organically feathered onto the parchment page (NO boxy cartoon frame) */
+.popup-ground {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  transform: translateZ(0.2px);
+  pointer-events: none;
+}
+
+.popup-ground-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle engraved collector's plate corner marks */
+.popup-corner-rule {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(154, 114, 48, 0.55);
+  pointer-events: none;
+}
+
+.popup-corner-rule--tl {
+  top: 4px;
+  left: 4px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.popup-corner-rule--tr {
+  top: 4px;
+  right: 4px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.popup-corner-rule--bl {
+  bottom: 4px;
+  left: 4px;
+  border-right: none;
+  border-top: none;
+}
+
+.popup-corner-rule--br {
+  bottom: 4px;
+  right: 4px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Directional floor shadows cast onto the page plane behind each upright paper cutout */
+.popup-shadows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.popup-floor-shadow {
+  position: absolute;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    rgba(34, 21, 12, 0.42) 0%,
+    rgba(34, 21, 12, 0.16) 58%,
+    transparent 82%
+  );
+  transform-origin: 50% 100%;
+  transition: opacity 420ms ease, transform 240ms ease;
+}
+
+.popup-planes {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Individual standing paper cutout hinged along its bottom fold */
+.popup-plane {
+  position: absolute;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.popup-plane--interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.popup-plane--interactive:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.popup-stage.is-folded .popup-plane {
+  transform: translate3d(var(--mech-x, 0%), var(--mech-y, 0%), 1px) rotateX(0deg) scaleY(0.12);
+  opacity: 0.04;
+  transition:
+    transform 240ms cubic-bezier(0.5, 0, 0.8, 0.4),
+    opacity 180ms ease;
+}
+
+.popup-stage.is-popped .popup-plane {
+  transform:
+    translate3d(var(--mech-x, 0%), var(--mech-y, 0%), 1.8px)
+    rotateX(var(--stand-angle, -86deg))
+    rotateZ(var(--mech-rot, 0deg))
+    scale(var(--mech-scale, 1));
+  opacity: 1;
+  transition:
+    transform 520ms cubic-bezier(0.24, 1.38, 0.46, 1) var(--pop-delay, 0ms),
+    opacity 240ms ease var(--pop-delay, 0ms);
+}
+
+/* Front & reverse cardstock faces for real 3D double-sided presence from every side */
+.popup-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.popup-face--front {
+  transform: translateZ(1.4px);
+}
+
+.popup-face--back {
+  transform: translateZ(-1.4px) rotateY(180deg);
+}
+
+.popup-piece-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 5px rgba(28, 17, 10, 0.24));
+  transition: filter var(--duration-fast) var(--ease-standard);
+}
+
+/* Reverse cardstock face: turns any opaque cutout silhouette into warm antique matte kraft board */
+.popup-piece-art--back {
+  filter: brightness(0) invert(0.89) sepia(0.32) saturate(0.65) contrast(0.92) drop-shadow(0 4px 4px rgba(28, 17, 10, 0.18));
+}
+
+.popup-plane--interactive:hover .popup-face--front .popup-piece-art {
+  filter: drop-shadow(0 10px 9px rgba(28, 17, 10, 0.34)) brightness(1.03);
+}
+
+/* Audio-reactive warm spotlight only while this character is actually speaking */
+.popup-plane.is-speaking-piece .popup-face--front .popup-piece-art {
+  filter: drop-shadow(0 0 11px rgba(207, 160, 73, 0.72)) drop-shadow(0 8px 6px rgba(28, 17, 10, 0.28));
+}
+
+.popup-plane.is-bouncing {
+  animation: cardstockWobble 580ms cubic-bezier(0.28, 1.4, 0.5, 1);
+}
+
+@keyframes cardstockWobble {
+  0% {
+    transform: translate3d(var(--mech-x, 0%), var(--mech-y, 0%), 1.8px) rotateX(var(--stand-angle, -86deg)) rotateZ(var(--mech-rot, 0deg)) scale(var(--mech-scale, 1));
+  }
+  28% {
+    transform: translate3d(var(--mech-x, 0%), var(--mech-y, 0%), 1.8px) rotateX(calc(var(--stand-angle, -86deg) - 12deg)) rotateZ(var(--mech-rot, 0deg)) scale(calc(var(--mech-scale, 1) * 1.04));
+  }
+  56% {
+    transform: translate3d(var(--mech-x, 0%), var(--mech-y, 0%), 1.8px) rotateX(calc(var(--stand-angle, -86deg) + 7deg)) rotateZ(var(--mech-rot, 0deg)) scale(var(--mech-scale, 1));
+  }
+  100% {
+    transform: translate3d(var(--mech-x, 0%), var(--mech-y, 0%), 1.8px) rotateX(var(--stand-angle, -86deg)) rotateZ(var(--mech-rot, 0deg)) scale(var(--mech-scale, 1));
+  }
+}
+
+.popup-sprite-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 180ms ease-out;
+}
+
+.popup-piece-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Visible bottom paper fold hinge crease glued to the book page */
+.popup-fold-seam {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -2px;
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(45, 29, 18, 0.34) 22%,
+    rgba(45, 29, 18, 0.42) 50%,
+    rgba(45, 29, 18, 0.34) 78%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* REAL 3D FOLDED CARDSTOCK V-STRUTS behind standing layers (revealed when orbiting left/right!) */
+.popup-struts {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.popup-strut {
+  position: absolute;
+  bottom: 0;
+  width: 24px;
+  height: 54%;
+  max-height: 76px;
+  background-color: #E7D9BC;
+  background-image:
+    linear-gradient(90deg, rgba(64, 46, 28, 0.24) 0%, rgba(250, 242, 224, 0.5) 26%, rgba(164, 138, 102, 0.35) 100%),
+    url('../assets/cardstock-back.jpg');
+  background-size: cover;
+  border: 1px solid rgba(92, 70, 46, 0.46);
+  clip-path: polygon(0 12%, 100% 42%, 100% 100%, 0 100%);
+  transform-origin: 0% 100%;
+}
+
+.popup-struts--single .popup-strut--left {
+  left: 50%;
+  transform: translateZ(-1.6px) rotateY(-78deg);
+}
+
+.popup-struts--wide .popup-strut--left {
+  left: 24%;
+  transform: translateZ(-1.6px) rotateY(-78deg);
+}
+
+.popup-struts--wide .popup-strut--right {
+  left: 76%;
+  transform: translateZ(-1.6px) rotateY(-102deg);
+}
+
+/* Enlarge & 360-inspect diorama button */
+.popup-inspect-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  transform: translateZ(4px);
+  z-index: 12;
+}
+
+/* Interactive antique paper pull-tab strip (Тяни-толкай) */
+.paper-pulltab {
+  position: relative;
+  background: linear-gradient(180deg, rgba(244, 232, 206, 0.92) 0%, rgba(232, 215, 180, 0.92) 100%);
+  border: 1px solid rgba(138, 102, 52, 0.52);
+  border-radius: 4px;
+  padding: 6px 12px 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 251, 240, 0.72);
+  transform: translateZ(3px);
+}
+
+.paper-pulltab-head {
+  margin-bottom: 2px;
+}
+
+.paper-pulltab-rivet {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F2D282, #8B6120);
+  border: 1px solid #4A3211;
+  flex-shrink: 0;
+}
+
+.paper-pulltab-label {
+  flex: 1;
+}
+
+.paper-pulltab-ends {
+  white-space: nowrap;
+}
+
+.page-diorama-footer {
+  padding-top: 2px;
+  transform: translateZ(3px);
+}
+
+.route-dash {
+  stroke-dasharray: 8 7;
+  animation: dashMarch 1.8s linear infinite;
+}
+
+@keyframes dashMarch {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT-EDGE GILDED CHAPTER INDEX TABS (hinged to the right wing!)
+   -------------------------------------------------------------------------- */
+.chapter-tabs {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: calc(100% + 12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  transform: translateZ(-4px);
+  transform-style: preserve-3d;
+}
+
+.chapter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 10px 4px 7px;
+  border: 1px solid rgba(58, 36, 20, 0.65);
+  border-left: 4px solid var(--tab-accent, var(--book-vermilion));
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(180deg, #FBF4E3 0%, #E7D6B4 100%);
+  color: var(--book-ink);
+  font-family: var(--font-family-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 3px 3px 8px rgba(10, 5, 2, 0.35);
+  transition: transform var(--duration-fast) var(--ease-standard), background var(--duration-fast) ease;
+}
+
+.chapter-tab:hover {
+  transform: translateX(4px);
+}
+
+.chapter-tab:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.chapter-tab.is-active {
+  transform: translateX(8px);
+  background: linear-gradient(180deg, #9A2B15 0%, #731E0E 100%);
+  color: #FCF6E8;
+  border-color: #3A0E06;
+  border-left-color: var(--book-gold-foil);
+}
+
+.chapter-tab-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(252, 246, 232, 0.9);
+  color: var(--book-ink);
+  border: 1px solid rgba(70, 51, 37, 0.5);
+  font-family: var(--font-family-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   HEIRLOOM LITERARY STORYBOOK TYPOGRAPHY, DROP CAPS & EDITORIAL DIALOGUE
+   -------------------------------------------------------------------------- */
+.cover-plate-frame {
+  width: 100%;
+  padding: 24px 20px;
+  border: 1px solid rgba(154, 114, 48, 0.55);
+  outline: 3px double rgba(154, 114, 48, 0.32);
+  outline-offset: -7px;
+  background: rgba(252, 247, 236, 0.45);
+  transform: translateZ(3px);
+}
+
+.cover-ornament {
+  display: flex;
+  justify-content: center;
+}
+
+.cover-imprint {
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+
+.cover-book-title {
+  font-size: clamp(2.85rem, 4.8vw, 4.1rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.cover-book-subtitle {
+  font-family: var(--font-family-heading);
+  font-style: italic;
+  font-size: clamp(1.22rem, 2vw, 1.48rem);
+}
+
+.cover-book-edition {
+  max-width: 34ch;
+  line-height: 1.5;
+}
+
+.cover-cta-row {
+  transform: translateZ(4px);
+}
+
+.chapter-header-block {
+  border-bottom: 1px solid rgba(154, 114, 48, 0.42);
+  padding-bottom: 6px;
+}
+
+.spread-chapter-heading {
+  font-size: clamp(1.75rem, 2.7vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+/* Editorial prose block (replaces clunky bordered white boxes) */
+.folk-prose {
+  padding: 6px 4px;
+  font-size: clamp(0.96rem, 1.25vw, 1.04rem);
+  line-height: 1.66;
+  color: var(--book-ink);
+  transform: translateZ(2px);
+}
+
+.folk-prose--compact {
+  padding: 4px 2px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.folk-prose--climax {
+  padding: 22px 18px;
+  border-top: 1px solid rgba(154, 114, 48, 0.55);
+  border-bottom: 1px solid rgba(154, 114, 48, 0.55);
+  background: rgba(252, 247, 236, 0.5);
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.38rem, 2.1vw, 1.66rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.48;
+  text-align: center;
+}
+
+/* Illuminated traditional Russian vermilion & gold drop cap (Буквица) */
+.illuminated-dropcap {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-right: 2px;
+  padding: 1px 6px 0;
+  font-family: var(--font-family-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 0.92;
+  color: #9E2E10;
+  background: linear-gradient(145deg, rgba(252, 243, 220, 0.95) 0%, rgba(238, 214, 168, 0.7) 100%);
+  border: 1px solid rgba(154, 114, 48, 0.58);
+  border-radius: 3px;
+}
+
+/* Literary indented dialogue rubric (replaces cartoon speech bubbles) */
+.folk-dialogue {
+  position: relative;
+  background: var(--book-bubble-bg);
+  border-left: 3px solid var(--book-vermilion);
+  border-top: 1px solid rgba(154, 114, 48, 0.24);
+  border-right: 1px solid rgba(154, 114, 48, 0.24);
+  border-bottom: 1px solid rgba(154, 114, 48, 0.24);
+  border-radius: 0 5px 5px 0;
+  padding: 8px 14px 10px;
+  transform: translateZ(2px);
+}
+
+.folk-dialogue--reply {
+  background: var(--book-bubble-reply-bg);
+  border-left-color: var(--book-forest-deep);
+  margin-left: 14px;
+}
+
+.folk-dialogue--fox {
+  background: var(--book-bubble-fox-bg);
+  border-left-color: #B8491C;
+}
+
+.folk-speaker-tag {
+  margin-bottom: 2px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.folk-dialogue-body {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.25vw, 1.03rem);
+  font-style: italic;
+  line-height: 1.54;
+  color: var(--book-ink);
+}
+
+/* Engraved folk refrain box */
+.folk-song-card {
+  background: linear-gradient(180deg, var(--book-song-start) 0%, var(--book-song-end) 100%);
+  border: 1px solid rgba(143, 42, 16, 0.45);
+  outline: 1px solid rgba(154, 114, 48, 0.28);
+  outline-offset: -4px;
+  border-radius: 4px;
+  padding: 11px 14px 12px;
+  transform: translateZ(3px);
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.folk-song-card.is-singing {
+  box-shadow: 0 0 0 2px rgba(166, 50, 20, 0.35);
+}
+
+.folk-song-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--book-vermilion);
+  flex-shrink: 0;
+}
+
+.folk-song-heading {
+  font-size: 1.28rem;
+  line-height: 1.05;
+}
+
+.folk-song-lyrics {
+  margin: 6px 0 0;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--book-ink);
+}
+
+.folk-song-line-row {
+  display: block;
+}
+
+.story-sentence-group,
+.folk-song-line-group {
+  border-radius: 3px;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.story-sentence-trigger,
+.folk-song-line-trigger {
+  display: inline;
+  padding: 1px 2px;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.story-sentence-trigger:hover,
+.folk-song-line-trigger:hover {
+  background-color: rgba(207, 160, 73, 0.24);
+}
+
+.story-sentence-trigger:focus-visible,
+.folk-song-line-trigger:focus-visible,
+.gloss-inline-trigger:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.story-sentence-group.is-speaking,
+.folk-song-line-group.is-speaking,
+.story-sentence-trigger.is-speaking {
+  background-color: var(--book-highlight);
+  box-shadow: 0 0 0 1px rgba(154, 114, 48, 0.45);
+}
+
+/* Inline glossary popover trigger kept together with immediate trailing punctuation */
+.gloss-inline-unit {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.gloss-punct {
+  margin-left: 1px;
+}
+
+.gloss-inline-trigger {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 0 2px;
+  border: none;
+  border-bottom: 1.5px dotted var(--book-vermilion);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.gloss-inline-trigger:hover {
+  background: rgba(207, 160, 73, 0.26);
+}
+
+.gloss-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 42, 16, 0.72);
+  background: #FBF4E2;
+  color: #8F2A10;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.66rem;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+/* Discussion spread */
+.discuss-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.discuss-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  background: rgba(252, 247, 236, 0.66);
+  border-bottom: 1px solid rgba(154, 114, 48, 0.36);
+  padding: 8px 10px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  transform: translateZ(2px);
+}
+
+.discuss-index {
+  font-family: var(--font-family-heading);
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--book-vermilion);
+  line-height: 1;
+}
+
+.folk-proverb-card {
+  margin: 0;
+  background: linear-gradient(135deg, rgba(251, 242, 218, 0.9) 0%, rgba(238, 217, 174, 0.85) 100%);
+  border: 1px solid rgba(143, 42, 16, 0.55);
+  outline: 1px solid rgba(154, 114, 48, 0.35);
+  outline-offset: -4px;
+  border-radius: 4px;
+  padding: 14px 18px;
+  text-align: center;
+  font-family: var(--font-family-heading);
+  font-size: 1.28rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--book-ink);
+  transform: translateZ(2px);
+}
+
+/* --------------------------------------------------------------------------
+   BOTTOM ASTRYX AUDIO & PAGE NAVIGATION DOCK
+   -------------------------------------------------------------------------- */
+.dock-surface {
+  width: 100%;
+  max-width: 1180px;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.97) 0%, rgba(248, 239, 220, 0.97) 100%);
+  border: 1px solid rgba(154, 114, 48, 0.5);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-4);
+  box-shadow:
+    0 8px 22px rgba(56, 34, 16, 0.22),
+    inset 0 1px 0 rgba(255, 254, 249, 0.9);
+  z-index: 30;
+}
+
+.dock-page-readout {
+  min-width: 132px;
+}
+
+.dock-divider {
+  height: 36px;
+}
+
+.dock-audio-group {
+  flex: 1;
+  min-width: 280px;
+}
+
+.dock-scrubber-col {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* --------------------------------------------------------------------------
+   360-DEGREE INTERACTIVE DIORAMA TURNTABLE STUDIO DIALOG
+   -------------------------------------------------------------------------- */
+.inspect-turntable-viewport {
+  position: relative;
+  min-height: 360px;
+  padding: 64px 28px 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(154, 114, 48, 0.45);
+  background:
+    radial-gradient(ellipse 75% 65% at 46% 36%, rgba(255, 244, 214, 0.28) 0%, transparent 72%),
+    url('../assets/oak-desk.jpg');
+  background-size: cover;
+  perspective: 1450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  overflow: hidden;
+  user-select: none;
+}
+
+.inspect-turntable-viewport:active {
+  cursor: grabbing;
+}
+
+.inspect-turntable-rig {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  transform-style: preserve-3d;
+  transition: transform 90ms linear;
+}
+
+/* Physical 3D antique cream cardstock base plinth beneath the isolated turntable diorama */
+.inspect-paper-plinth {
+  position: absolute;
+  inset: -10px;
+  border-radius: 6px;
+  background-color: var(--book-paper);
+  background-image: url('../assets/parchment-paper.jpg');
+  background-size: 360px 360px;
+  border: 2px solid #8A6D48;
+  box-shadow:
+    0 16px 36px rgba(8, 4, 1, 0.65),
+    0 6px 0 #C4AC82;
+  transform: translateZ(-4px);
+  pointer-events: none;
+}
+
+.inspect-controls-bar {
+  padding-top: 4px;
+}
+
+.inspect-slider-group {
+  flex: 1;
+  min-width: 220px;
+}
+
+.inspect-slider-track {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* --------------------------------------------------------------------------
+   PRINT-ONLY LAYOUT
+   -------------------------------------------------------------------------- */
+.print-book {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile Zero-Overflow)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .book-viewport {
+    padding: 58px 20px 28px;
+  }
+
+  .book-camera-rig {
+    max-width: 860px;
+  }
+
+  .chapter-tabs {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 22px;
+    transform: none;
+  }
+
+  .chapter-tab {
+    border-left: 3px solid var(--tab-accent, var(--book-vermilion));
+    border-radius: 5px;
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+
+  .chapter-tab:hover,
+  .chapter-tab.is-active {
+    transform: translateY(-2px);
+  }
+
+  .sheet {
+    padding: 24px 20px 32px;
+  }
+}
+
+@media (max-width: 780px) {
+  .reading-table {
+    padding: var(--spacing-2) var(--spacing-2) var(--spacing-4);
+    gap: var(--spacing-2);
+  }
+
+  .desk-toolbar-inner {
+    padding: var(--spacing-2) var(--spacing-3);
+  }
+
+  .desk-mechanics-row {
+    gap: 8px;
+  }
+
+  .fold-slider-wrap {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .book-viewport,
+  .book-viewport.is-reading-flat {
+    padding: 36px 4px 16px;
+    cursor: default;
+  }
+
+  .book-camera-rig {
+    transform: rotateX(min(var(--cam-pitch, 20deg), 22deg)) rotateZ(0deg);
+  }
+
+  .book-wings-assembly {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 0;
+  }
+
+  .book-wing--left,
+  .book-wing--right {
+    transform: none;
+  }
+
+  .book-spine-core,
+  .wing-block-wall,
+  .cover-edge-wall,
+  .page-corner-peel,
+  .dock-divider,
+  .sheet-running-head {
+    display: none;
+  }
+
+  .wing-hardcover--left {
+    inset: -6px -6px 0 -6px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .wing-hardcover--right {
+    inset: 0 -6px -8px -6px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .sheet,
+  .sheet--left,
+  .sheet--right {
+    padding: 18px 16px 38px;
+    border-radius: 4px;
+    box-shadow: none;
+  }
+
+  .sheet--left {
+    border-bottom: 1px dashed rgba(154, 114, 48, 0.45);
+  }
+
+  .page-inner {
+    padding-top: 0;
+  }
+
+  .page-inner--cover {
+    min-height: auto;
+  }
+
+  .folio-number {
+    bottom: 8px;
+  }
+
+  .dock-surface {
+    padding: var(--spacing-2) var(--spacing-3);
+  }
+
+  .dock-main-row {
+    justify-content: center;
+  }
+
+  .dock-nav-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dock-audio-group {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .dock-scrubber-col {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .chapter-tabs {
+    margin-top: 14px;
+    gap: 6px;
+  }
+
+  .chapter-tab {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .book-camera-rig,
+  .book-wing,
+  .popup-stage.is-folded .popup-plane,
+  .popup-stage.is-popped .popup-plane,
+  .turning-leaf,
+  .route-dash,
+  .popup-plane.is-bouncing {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+  }
+
+  .reading-table {
+    display: none !important;
+  }
+
+  .print-book {
+    display: block !important;
+    color: #1A1613;
+    font-family: 'PT Serif', Georgia, serif;
+  }
+
+  .print-sheet {
+    page-break-after: always;
+    break-after: page;
+    border: 1.5px solid #251B14;
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+
+  .print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-sheet-title {
+    margin: 0 0 10px;
+    font-size: 22pt;
+  }
+
+  .print-subtitle {
+    font-style: italic;
+    margin: 0 0 10px;
+  }
+
+  .print-block {
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+
+  .print-song {
+    white-space: pre-line;
+    font-style: italic;
+    padding-left: 14px;
+    border-left: 2px solid #A63214;
+  }
+
+  .print-proverb {
+    font-style: italic;
+    font-weight: 700;
+    margin-top: 12px;
+  }
+}

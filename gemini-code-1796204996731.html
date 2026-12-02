@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Колобок — Русская народная сказка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dough: #E8A33D;
+      --dough-dark: #D98C2B;
+      --blush: #E0703A;
+      --paper: #FBF6EC;
+      --paper-edge: #EFE5D1;
+      --sky: #CFE3F0;
+      --forest: #7FA05A;
+      --forest-dark: #4E6B3A;
+      --accent: #C2410C;
+      --ink: #2F2A25;
+      --ink-muted: #5C5349;
+      --desk: #E5D9C3;
+      --desk-dark: #D4C3A6;
+      --shadow-book: 0 18px 42px rgba(47, 42, 37, 0.22), 0 4px 12px rgba(47, 42, 37, 0.14);
+      --shadow-card: 0 4px 14px rgba(47, 42, 37, 0.10);
+      --font-head: 'Caveat', Georgia, serif;
+      --font-body: 'PT Serif', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(251, 246, 236, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(127, 160, 90, 0.14) 0%, transparent 55%),
+        repeating-linear-gradient(90deg, rgba(47, 42, 37, 0.018) 0 2px, transparent 2px 18px),
+        linear-gradient(160deg, var(--desk) 0%, var(--desk-dark) 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessible focus ring */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* App stage */
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px 18px;
+      gap: 14px;
+    }
+
+    /* Book wrapper holds spread + right-edge tabs */
+    .book-shell {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      max-width: 1080px;
+      transform: rotate(-0.45deg);
+      transition: transform 0.3s ease;
+    }
+
+    /* Two-page notebook spread */
+    .spread {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 590px;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(47, 42, 37, 0.035) 1px, transparent 0),
+        linear-gradient(90deg,
+          rgba(47, 42, 37, 0.04) 0%,
+          transparent 3%,
+          transparent 46%,
+          rgba(47, 42, 37, 0.13) 49.5%,
+          rgba(47, 42, 37, 0.22) 50%,
+          rgba(47, 42, 37, 0.13) 50.5%,
+          transparent 54%,
+          transparent 97%,
+          rgba(47, 42, 37, 0.05) 100%);
+      background-size: 16px 16px, 100% 100%;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px 10px 10px 14px;
+      box-shadow:
+        var(--shadow-book),
+        6px 6px 0 var(--paper-edge),
+        8px 8px 0 var(--ink);
+      overflow: visible;
+    }
+
+    .spread.is-turning {
+      animation: pageFade 0.26s ease;
+    }
+
+    @keyframes pageFade {
+      0% { opacity: 0.55; transform: scale(0.992); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Spiral binding down the center */
+    .spiral-spine {
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 50%;
+      width: 44px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .spiral-ring {
+      position: relative;
+      width: 42px;
+      height: 14px;
+    }
+
+    .spiral-ring::before,
+    .spiral-ring::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4A433B;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .spiral-ring::before { left: 0; }
+    .spiral-ring::after { right: 0; }
+
+    .spiral-wire {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 1px;
+      height: 11px;
+      border: 3px solid var(--ink);
+      border-bottom: none;
+      border-radius: 18px 18px 0 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent);
+    }
+
+    /* Left & right notebook pages */
+    .page-side {
+      position: relative;
+      padding: 26px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .page-left {
+      padding-right: 42px;
+    }
+
+    .page-right {
+      padding-left: 42px;
+    }
+
+    /* Right-edge coloured index tabs */
+    .tabs-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      margin-left: -2px;
+      padding: 18px 0;
+      z-index: 4;
+    }
+
+    .index-tab {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+      padding: 8px 11px 8px 10px;
+      min-width: 46px;
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--tab-ink, var(--ink));
+      background: var(--tab-color, var(--dough));
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 3px 3px 0 rgba(47, 42, 37, 0.16);
+      transition: transform 0.18s ease, padding-right 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .index-tab:hover {
+      transform: translateX(3px);
+    }
+
+    .index-tab.is-active {
+      transform: translateX(7px);
+      padding-right: 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      z-index: 2;
+    }
+
+    .index-tab .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(251, 246, 236, 0.9);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .index-tab .tab-label {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    /* Typography */
+    .cover-title {
+      font-family: var(--font-head);
+      font-size: clamp(38px, 4.3vw, 56px);
+      line-height: 1;
+      color: var(--accent);
+      margin: 0;
+      max-width: 100%;
+      letter-spacing: 0.02em;
+      text-shadow: 2px 3px 0 rgba(232, 163, 61, 0.35);
+    }
+
+    .cover-subtitle {
+      font-family: var(--font-body);
+      font-size: 20px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin: 4px 0 12px;
+    }
+
+    .page-heading {
+      font-family: var(--font-head);
+      font-size: 36px;
+      line-height: 1.05;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    /* Narrative sticker card & speech bubbles */
+    .story-card {
+      position: relative;
+      background: #FFFDF8;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow-card);
+      font-size: 16.5px;
+      line-height: 1.62;
+    }
+
+    .story-card--quiet {
+      padding: 26px 24px;
+      font-size: 20px;
+      line-height: 1.65;
+      text-align: center;
+      background: #FFFDF8;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #FFF8E6;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+      font-size: 16.5px;
+      line-height: 1.55;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      bottom: -11px;
+      width: 18px;
+      height: 12px;
+      background: #FFF8E6;
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      transform: skewX(-25deg) rotate(35deg);
+    }
+
+    .speech-bubble--reply {
+      background: #EEF6FA;
+      margin-left: 14px;
+    }
+
+    .speech-bubble--reply::after {
+      background: #EEF6FA;
+      left: auto;
+      right: 26px;
+      transform: skewX(25deg) rotate(55deg);
+    }
+
+    .speech-bubble--fox {
+      background: #FFF2E8;
+    }
+
+    .speech-bubble--fox::after {
+      background: #FFF2E8;
+    }
+
+    /* Refrain card (Песенка колобка) */
+    .song-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFF7E0 0%, #FDECC2 100%);
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 12px 16px 14px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .song-card.is-singing {
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.25), var(--shadow-card);
+    }
+
+    .song-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .song-title {
+      font-family: var(--font-head);
+      font-size: 22px;
+      color: var(--accent);
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .song-notes-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .song-lyrics {
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.48;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .song-line {
+      display: block;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    .song-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--dough);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .song-btn:hover {
+      background: var(--dough-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Highlighted spoken sentence */
+    .sentence {
+      border-radius: 5px;
+      padding: 1px 2px;
+      transition: background-color 0.2s ease;
+    }
+
+    .sentence.is-speaking,
+    .song-line.is-speaking {
+      background-color: rgba(232, 163, 61, 0.42);
+      box-shadow: 0 0 0 2px rgba(232, 163, 61, 0.28);
+    }
+
+    /* Inline glossary "i" button */
+    .gloss-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      margin: 0 2px 0 3px;
+      padding: 0;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--sky);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1;
+      vertical-align: middle;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .gloss-btn:hover {
+      background: var(--dough);
+      transform: scale(1.1);
+    }
+
+    /* Framed illustration panel */
+    .illus-frame {
+      position: relative;
+      background: #FFFDF8;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 8px 20px rgba(47, 42, 37, 0.13);
+    }
+
+    .illus-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .zoom-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: rgba(251, 246, 236, 0.94);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(47, 42, 37, 0.2);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      background: var(--dough);
+      transform: scale(1.08);
+    }
+
+    /* Speaker controls bar */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .audio-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F4EAD6;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 8px;
+      box-shadow: 0 2px 6px rgba(47, 42, 37, 0.08);
+    }
+
+    .audio-icon-label {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      padding: 0 3px;
+    }
+
+    .audio-btn {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .audio-btn:hover:not(:disabled) {
+      background: var(--dough);
+      transform: scale(1.06);
+    }
+
+    .audio-btn.is-active {
+      background: var(--accent);
+      color: var(--paper);
+    }
+
+    .audio-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .voice-hint {
+      font-size: 12.5px;
+      color: var(--accent);
+      background: #FFF1E6;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 4px 9px;
+      line-height: 1.35;
+    }
+
+    /* Page 8 discussion cards */
+    .discuss-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .discuss-item {
+      background: #FFFDF8;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 16.5px;
+      line-height: 1.45;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .discuss-num {
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .proverb-card {
+      background: linear-gradient(135deg, #FFF4DC 0%, #F9DFB1 100%);
+      border: 2.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Dotted path animation on page 3 */
+    .route-dash {
+      stroke-dasharray: 8 7;
+      animation: dashMarch 1.8s linear infinite;
+    }
+
+    @keyframes dashMarch {
+      to { stroke-dashoffset: -30; }
+    }
+
+    /* Bottom navigation bar */
+    .bottom-bar {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 18px;
+      box-shadow: 0 6px 18px rgba(47, 42, 37, 0.14);
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--dough);
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--dough-dark);
+      transform: scale(1.06);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      background: var(--paper-edge);
+    }
+
+    .page-counter {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    /* Glossary popover */
+    .gloss-popover {
+      position: fixed;
+      z-index: 50;
+      max-width: 280px;
+      background: #FFFDF8;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(47, 42, 37, 0.25);
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .gloss-popover[hidden] {
+      display: none;
+    }
+
+    .gloss-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .gloss-word {
+      font-family: var(--font-head);
+      font-size: 23px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .gloss-close {
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper-edge);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Full-screen illustration modal */
+    .zoom-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(47, 42, 37, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .zoom-modal[hidden] {
+      display: none;
+    }
+
+    .zoom-dialog {
+      position: relative;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 18px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .zoom-canvas {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .zoom-canvas svg {
+      width: 100%;
+      max-height: 74vh;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+    }
+
+    .zoom-caption {
+      font-family: var(--font-head);
+      font-size: 24px;
+      color: var(--ink);
+      margin: 0;
+      text-align: center;
+    }
+
+    .zoom-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--dough);
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cover alignment */
+    .cover-right {
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .cover-right .audio-bar {
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    /* Print-only container hidden on screen */
+    .print-book {
+      display: none;
+    }
+
+    /* Responsive: phones collapse spread to single page, tabs become row of dots */
+    @media (max-width: 760px) {
+      .stage {
+        padding: 12px 12px 16px;
+        gap: 12px;
+      }
+
+      .book-shell {
+        flex-direction: column;
+        transform: none;
+      }
+
+      .spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        background-image: radial-gradient(rgba(47, 42, 37, 0.035) 1px, transparent 0);
+        background-size: 16px 16px;
+        border-radius: 14px;
+        box-shadow: 0 10px 24px rgba(47, 42, 37, 0.18);
+      }
+
+      .spiral-spine {
+        display: none;
+      }
+
+      .page-side,
+      .page-left,
+      .page-right {
+        padding: 18px 16px;
+      }
+
+      .page-left {
+        padding-bottom: 8px;
+      }
+
+      .page-right {
+        padding-top: 8px;
+      }
+
+      .story-card,
+      .speech-bubble,
+      .discuss-item {
+        font-size: 18px;
+        line-height: 1.58;
+      }
+
+      .song-lyrics {
+        font-size: 16.5px;
+      }
+
+      /* Tabs become a horizontal row of coloured dots */
+      .tabs-rail {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-left: 0;
+        padding: 10px 4px 2px;
+      }
+
+      .index-tab {
+        min-width: 0;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        justify-content: center;
+        box-shadow: none;
+      }
+
+      .index-tab:hover {
+        transform: scale(1.1);
+      }
+
+      .index-tab.is-active {
+        transform: scale(1.24);
+        padding-right: 0;
+        box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
+      }
+
+      .index-tab .tab-num,
+      .index-tab .tab-label {
+        display: none;
+      }
+
+      .bottom-bar {
+        padding: 8px 14px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .book-shell {
+        transform: none;
+        transition: none;
+      }
+      .spread.is-turning {
+        animation: none;
+      }
+      .route-dash {
+        animation: none;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Print: one page per A4 sheet, no chrome */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+      }
+
+      .stage,
+      .zoom-modal,
+      .gloss-popover {
+        display: none !important;
+      }
+
+      .print-book {
+        display: block !important;
+      }
+
+      .print-sheet {
+        page-break-after: always;
+        break-after: page;
+        background: var(--paper);
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .print-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .print-sheet .zoom-btn,
+      .print-sheet .gloss-btn,
+      .print-sheet .audio-bar,
+      .print-sheet .song-btn {
+        display: none !important;
+      }
+
+      .print-sheet .illus-frame {
+        max-width: 440px;
+        margin: 0 auto;
+        width: 100%;
+        box-shadow: none;
+      }
+
+      .print-sheet .story-card,
+      .print-sheet .speech-bubble,
+      .print-sheet .song-card,
+      .print-sheet .discuss-item,
+      .print-sheet .proverb-card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="book-shell" id="bookShell">
+      <section class="spread" id="spread" aria-label="Интерактивная книга «Колобок»">
+        <div class="page-side page-left" id="pageLeft"></div>
+        <div class="spiral-spine" id="spiralSpine" aria-hidden="true"></div>
+        <div class="page-side page-right" id="pageRight"></div>
+      </section>
+      <nav class="tabs-rail" id="tabsRail" aria-label="Закладки страниц"></nav>
+    </div>
+
+    <nav class="bottom-bar" aria-label="Перелистывание страниц">
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="Предыдущая страница">‹</button>
+      <span class="page-counter" id="pageCounter" aria-live="polite">Страница 1 из 8</span>
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="Следующая страница">›</button>
+    </nav>
+  </main>
+
+  <!-- Popover for obscure words -->
+  <div class="gloss-popover" id="glossPopover" role="dialog" aria-modal="false" aria-labelledby="glossWord" hidden>
+    <div class="gloss-popover-head">
+      <span class="gloss-word" id="glossWord"></span>
+      <button type="button" class="gloss-close" id="glossClose" aria-label="Закрыть пояснение">×</button>
+    </div>
+    <div id="glossText"></div>
+  </div>
+
+  <!-- Full-screen illustration zoom modal -->
+  <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomCaption" hidden>
+    <div class="zoom-dialog" id="zoomDialog">
+      <button type="button" class="zoom-close" id="zoomClose" aria-label="Закрыть иллюстрацию">×</button>
+      <div class="zoom-canvas" id="zoomCanvas"></div>
+      <p class="zoom-caption" id="zoomCaption"></p>
+    </div>
+  </div>
+
+  <!-- Print-only full book layout -->
+  <div class="print-book" id="printBook" aria-hidden="true"></div>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. GLOSSARY & REFRAIN DATA (edit text in one place)
+    // =========================================================================
+    const GLOSSARY = {
+      'сусекам': 'Сусек — отгороженное место в амбаре для хранения муки и зерна.',
+      'сусеку': 'Сусек — отгороженное место в амбаре для хранения муки и зерна.',
+      'коробу': 'Короб — большой лубяной или берестяной ларь для домашних припасов.',
+      'сени': 'Сени — прохладная прихожая в избе между крыльцом и жилой комнатой.',
+      'сеней': 'Сени — прохладная прихожая в избе между крыльцом и жилой комнатой.',
+      'косой': 'Косой — старинное народное прозвище зайца.',
+      'мешон': 'Мешон (замешан) — тесто вымешано на сметане.',
+      'пряжён': 'Пряжён — изжарен в большом количестве горячего масла.',
+      'стужён': 'Стужён — остужен на прохладном воздухе у окна.'
+    };
+
+    const SONG_BASE_LINES = [
+      'Я по коробу сметён,',
+      'По сусеку наскребён,',
+      'На сметане мешон,',
+      'Да в масле пряжён,',
+      'На окошке стужён.',
+      'Я от дедушки ушёл,',
+      'Я от бабушки ушёл,'
+    ];
+
+    function buildSongLines(lastLine) {
+      return SONG_BASE_LINES.concat([lastLine]);
+    }
+
+    // All 8 pages as an array of objects (single source of truth for text & structure)
+    const PAGES = [
+      {
+        id: 1,
+        tabLabel: 'Обложка',
+        tabColor: '#E8A33D',
+        type: 'cover',
+        title: 'КОЛОБОК',
+        subtitle: 'Русская народная сказка',
+        illustration: 'cover',
+        caption: 'Колобок остывает на окошке',
+        narration: ['Колобок.', 'Русская народная сказка.']
+      },
+      {
+        id: 2,
+        tabLabel: 'Печь',
+        tabColor: '#E0703A',
+        type: 'story',
+        illustration: 'stove',
+        caption: 'Печь, старуха и румяный колобок на окне',
+        blocks: [
+          {
+            kind: 'card',
+            sentences: [
+              'Жили-были старик со старухой.',
+              'Вот однажды попросил старик:'
+            ]
+          },
+          {
+            kind: 'bubble',
+            sentences: ['— Испеки-ка, старуха, колобок!']
+          },
+          {
+            kind: 'card',
+            sentences: [
+              'Пошла старуха по сусекам, помела по коробу, набрала горсти две муки, замесила тесто на сметане, скатала колобок, изжарила его в масле и положила на окно остудиться.'
+            ],
+            glossWords: ['сусекам', 'коробу']
+          }
+        ]
+      },
+      {
+        id: 3,
+        tabLabel: 'Побег',
+        tabColor: '#CFE3F0',
+        type: 'story',
+        illustration: 'escape',
+        caption: 'Путь колобка из избы за ворота',
+        blocks: [
+          {
+            kind: 'card',
+            sentences: [
+              'Надоело колобку лежать: он покатился — с окна на лавку, с лавки на пол, по полу — да к двери, прыгнул через порог — в сени, из сеней — во двор, со двора — за ворота, дальше и дальше.'
+            ],
+            glossWords: ['сени']
+          }
+        ]
+      },
+      {
+        id: 4,
+        tabLabel: 'Заяц',
+        tabColor: '#7FA05A',
+        type: 'hare',
+        illustration: 'hare',
+        caption: 'Встреча колобка с Зайцем',
+        blocks: [
+          {
+            kind: 'card',
+            sentences: ['Катится колобок по дороге, а навстречу ему Заяц:']
+          },
+          {
+            kind: 'bubble',
+            sentences: ['— Колобок, колобок, я тебя съем!']
+          },
+          {
+            kind: 'bubble-reply',
+            sentences: ['— Не ешь меня, косой!', 'Я тебе песенку спою:'],
+            glossWords: ['косой']
+          },
+          {
+            kind: 'song',
+            songId: 'hare-song',
+            lines: buildSongLines('И от тебя, зайца, уйду!'),
+            glossWords: ['мешон', 'пряжён', 'стужён']
+          },
+          {
+            kind: 'card',
+            sentences: ['И покатился дальше — только заяц его и видел.']
+          }
+        ]
+      },
+      {
+        id: 5,
+        tabLabel: 'Волк и Медведь',
+        tabColor: '#A8B899',
+        type: 'wolf-bear',
+        introSentences: [
+          'Катится колобок дальше, а навстречу ему Волк, потом Медведь.',
+          'Каждому колобок спел свою песенку и укатился прочь.'
+        ],
+        wolf: {
+          illustration: 'wolf',
+          caption: 'Серый Волк на лесной тропе',
+          songId: 'wolf-song',
+          lines: buildSongLines('И от тебя, волка, уйду!')
+        },
+        bear: {
+          illustration: 'bear',
+          caption: 'Большой Медведь в лесу',
+          songId: 'bear-song',
+          lines: buildSongLines('И от тебя, медведя, уйду!')
+        }
+      },
+      {
+        id: 6,
+        tabLabel: 'Лиса',
+        tabColor: '#D98C2B',
+        type: 'fox',
+        illustration: 'fox',
+        caption: 'Хитрая Лиса хвалит колобка',
+        blocks: [
+          {
+            kind: 'card',
+            sentences: ['Вот катится колобок по лесу, а навстречу ему Лиса:']
+          },
+          {
+            kind: 'bubble-fox',
+            sentences: [
+              '— Здравствуй, колобок!',
+              'Какой ты хорошенький, румяненький!'
+            ]
+          },
+          {
+            kind: 'card',
+            sentences: ['Обрадовался колобок, что его похвалили, и запел песенку.']
+          },
+          {
+            kind: 'song',
+            songId: 'fox-song',
+            lines: buildSongLines('И от тебя, лиса, уйду!')
+          },
+          {
+            kind: 'card',
+            sentences: ['А лиса притворилась глухой:']
+          },
+          {
+            kind: 'bubble-fox',
+            sentences: [
+              '— Что-то плохо слышу, старая стала.',
+              'Сядь-ка ко мне на носок да спой ещё разок, погромче.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        tabLabel: 'Ам!',
+        tabColor: '#C2410C',
+        tabInk: '#FBF6EC',
+        type: 'catch',
+        illustration: 'catch',
+        caption: 'Ам! — и съела его',
+        blocks: [
+          {
+            kind: 'quiet-card',
+            sentences: ['Прыгнул колобок лисе на нос, а она — ам! — и съела его.']
+          }
+        ]
+      },
+      {
+        id: 8,
+        tabLabel: 'Обсудим',
+        tabColor: '#4E6B3A',
+        tabInk: '#FBF6EC',
+        type: 'discuss',
+        heading: 'Обсудим',
+        illustration: 'discuss',
+        caption: 'Лесная дорога и народная мудрость',
+        questions: [
+          'Почему колобок ушёл от всех?',
+          'Кто его перехитрил и как?',
+          'Чему учит сказка?'
+        ],
+        proverb: 'Лесть без зубов, а с костями съест'
+      }
+    ];
+
+    // =========================================================================
+    // 2. INLINE SVG ILLUSTRATIONS (flat children's-book style, strict palette)
+    // =========================================================================
+    function kolobokSVG(cx, cy, r, happy = true) {
+      return `
+        <g>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#E8A33D" stroke="#2F2A25" stroke-width="3"/>
+          <path d="M ${cx - r * 0.65} ${cy + r * 0.55} A ${r} ${r} 0 0 0 ${cx + r * 0.78} ${cy - r * 0.35} A ${r * 0.92} ${r * 0.92} 0 0 1 ${cx - r * 0.65} ${cy + r * 0.55} Z" fill="#D98C2B" opacity="0.6"/>
+          <ellipse cx="${cx - r * 0.42}" cy="${cy + r * 0.14}" rx="${r * 0.18}" ry="${r * 0.12}" fill="#E0703A" opacity="0.72"/>
+          <ellipse cx="${cx + r * 0.42}" cy="${cy + r * 0.14}" rx="${r * 0.18}" ry="${r * 0.12}" fill="#E0703A" opacity="0.72"/>
+          <circle cx="${cx - r * 0.25}" cy="${cy - r * 0.12}" r="${Math.max(2.6, r * 0.085)}" fill="#2F2A25"/>
+          <circle cx="${cx + r * 0.25}" cy="${cy - r * 0.12}" r="${Math.max(2.6, r * 0.085)}" fill="#2F2A25"/>
+          ${happy
+            ? `<path d="M ${cx - r * 0.24} ${cy + r * 0.18} Q ${cx} ${cy + r * 0.42} ${cx + r * 0.24} ${cy + r * 0.18}" fill="none" stroke="#2F2A25" stroke-width="2.6" stroke-linecap="round"/>`
+            : `<ellipse cx="${cx}" cy="${cy + r * 0.22}" rx="${r * 0.12}" ry="${r * 0.14}" fill="#C2410C" stroke="#2F2A25" stroke-width="2"/>`
+          }
+        </g>
+      `;
+    }
+
+    const ILLUSTRATIONS = {
+      cover: () => `
+        <svg viewBox="0 0 420 340" role="img" aria-label="Румяный колобок остывает на окошке">
+          <!-- Sky outside window -->
+          <rect x="0" y="0" width="420" height="340" fill="#FBF6EC"/>
+          <rect x="64" y="28" width="292" height="226" rx="10" fill="#CFE3F0" stroke="#2F2A25" stroke-width="3.5"/>
+          <!-- Distant hills & pine silhouettes -->
+          <path d="M66 210 Q145 170 225 198 Q305 166 354 205 L354 252 L66 252 Z" fill="#7FA05A" stroke="#2F2A25" stroke-width="2.5"/>
+          <polygon points="106,195 124,146 142,195" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="290,196 310,142 330,196" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Sun & clouds -->
+          <circle cx="122" cy="84" r="24" fill="#E8A33D" stroke="#2F2A25" stroke-width="2.5"/>
+          <path d="M230 78 Q242 62 260 72 Q278 60 292 78 Q304 82 296 94 L228 94 Q218 86 230 78 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.2"/>
+          <!-- Window mullions -->
+          <line x1="210" y1="28" x2="210" y2="254" stroke="#2F2A25" stroke-width="3"/>
+          <line x1="64" y1="130" x2="356" y2="130" stroke="#2F2A25" stroke-width="3"/>
+          <!-- Folk curtains -->
+          <path d="M64 28 L128 28 Q112 115 64 166 Z" fill="#C2410C" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M356 28 L292 28 Q308 115 356 166 Z" fill="#C2410C" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Wooden windowsill -->
+          <rect x="34" y="246" width="352" height="32" rx="8" fill="#D98C2B" stroke="#2F2A25" stroke-width="3.5"/>
+          <rect x="52" y="278" width="316" height="18" rx="4" fill="#E8A33D" stroke="#2F2A25" stroke-width="2.8"/>
+          <!-- Napkin under kolobok -->
+          <path d="M148 246 L272 246 L284 264 L136 264 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.4" stroke-linejoin="round"/>
+          <line x1="152" y1="256" x2="268" y2="256" stroke="#C2410C" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- Warm steam curls -->
+          <path d="M188 124 Q178 108 190 92" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round"/>
+          <path d="M210 116 Q220 98 208 82" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round"/>
+          <path d="M234 126 Q244 110 232 94" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round"/>
+          <path d="M188 124 Q178 108 190 92" fill="none" stroke="#2F2A25" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M210 116 Q220 98 208 82" fill="none" stroke="#2F2A25" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M234 126 Q244 110 232 94" fill="none" stroke="#2F2A25" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Rosy Kolobok -->
+          ${kolobokSVG(210, 196, 52, true)}
+        </svg>
+      `,
+
+      stove: () => `
+        <svg viewBox="0 0 420 320" role="img" aria-label="Русская печь, старуха и колобок на окне">
+          <rect x="0" y="0" width="420" height="320" fill="#FBF6EC"/>
+          <!-- Log wall stripes -->
+          <line x1="0" y1="262" x2="420" y2="262" stroke="#2F2A25" stroke-width="3"/>
+          <rect x="0" y="262" width="420" height="58" fill="#E8D8BE"/>
+          <!-- Russian whitewashed stove -->
+          <path d="M26 262 L26 98 L82 98 L82 32 L134 32 L134 98 L194 98 L194 262 Z" fill="#FFFDF8" stroke="#2F2A25" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Stove decorative folk strip -->
+          <rect x="34" y="108" width="152" height="12" fill="#CFE3F0" stroke="#2F2A25" stroke-width="2"/>
+          <!-- Hearth opening with warm fire -->
+          <path d="M68 206 Q68 156 110 156 Q152 156 152 206 Z" fill="#2F2A25"/>
+          <path d="M84 206 Q96 172 110 186 Q124 166 136 206 Z" fill="#C2410C"/>
+          <path d="M96 206 Q110 184 124 206 Z" fill="#E8A33D"/>
+          <!-- Stove ledge -->
+          <rect x="52" y="206" width="116" height="14" rx="4" fill="#D98C2B" stroke="#2F2A25" stroke-width="2.5"/>
+          <!-- Old woman (старуха) -->
+          <g>
+            <!-- Dress & apron -->
+            <path d="M188 262 L202 182 L248 182 L264 262 Z" fill="#7FA05A" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M208 196 L242 196 L248 258 L202 258 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.2"/>
+            <!-- Head & kerchief -->
+            <circle cx="225" cy="154" r="22" fill="#F6D7B8" stroke="#2F2A25" stroke-width="2.8"/>
+            <path d="M201 154 Q202 124 225 124 Q248 124 249 154 L256 174 L194 174 Z" fill="#C2410C" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+            <circle cx="225" cy="156" r="15" fill="#F6D7B8"/>
+            <circle cx="220" cy="154" r="2.2" fill="#2F2A25"/>
+            <circle cx="231" cy="154" r="2.2" fill="#2F2A25"/>
+            <path d="M220 162 Q225 166 230 162" fill="none" stroke="#2F2A25" stroke-width="2" stroke-linecap="round"/>
+            <!-- Arm reaching toward window -->
+            <path d="M245 196 Q272 194 288 186" fill="none" stroke="#2F2A25" stroke-width="3.2" stroke-linecap="round"/>
+          </g>
+          <!-- Window on right with kolobok -->
+          <rect x="292" y="64" width="106" height="122" rx="6" fill="#CFE3F0" stroke="#2F2A25" stroke-width="3"/>
+          <line x1="345" y1="64" x2="345" y2="186" stroke="#2F2A25" stroke-width="2.5"/>
+          <line x1="292" y1="120" x2="398" y2="120" stroke="#2F2A25" stroke-width="2.5"/>
+          <rect x="280" y="182" width="126" height="16" rx="4" fill="#D98C2B" stroke="#2F2A25" stroke-width="2.8"/>
+          ${kolobokSVG(345, 160, 23, true)}
+        </svg>
+      `,
+
+      escape: () => `
+        <svg viewBox="0 0 420 320" role="img" aria-label="Путь колобка с окна на лавку, в сени, во двор и за ворота">
+          <rect x="0" y="0" width="420" height="320" fill="#CFE3F0"/>
+          <!-- Ground & yard -->
+          <path d="M0 225 Q180 212 420 228 L420 320 L0 320 Z" fill="#7FA05A" stroke="#2F2A25" stroke-width="2.8"/>
+          <!-- Izba house left side -->
+          <rect x="14" y="84" width="132" height="156" fill="#FBF6EC" stroke="#2F2A25" stroke-width="3"/>
+          <polygon points="6,88 80,34 156,88" fill="#D98C2B" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Window & bench inside -->
+          <rect x="30" y="108" width="44" height="44" fill="#CFE3F0" stroke="#2F2A25" stroke-width="2.5"/>
+          <rect x="26" y="176" width="56" height="12" rx="3" fill="#D98C2B" stroke="#2F2A25" stroke-width="2.4"/>
+          <!-- Entryway (сени) -->
+          <rect x="146" y="130" width="66" height="110" fill="#CFE3F0" stroke="#2F2A25" stroke-width="3"/>
+          <polygon points="142,130 179,102 216,130" fill="#E0703A" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="164" y="174" width="30" height="66" fill="#E8A33D" stroke="#2F2A25" stroke-width="2.5"/>
+          <!-- Yard fence & open gate -->
+          <line x1="214" y1="210" x2="292" y2="210" stroke="#2F2A25" stroke-width="3"/>
+          <line x1="232" y1="186" x2="232" y2="240" stroke="#2F2A25" stroke-width="3"/>
+          <line x1="256" y1="186" x2="256" y2="240" stroke="#2F2A25" stroke-width="3"/>
+          <line x1="280" y1="186" x2="280" y2="240" stroke="#2F2A25" stroke-width="3"/>
+          <!-- Open gate posts -->
+          <rect x="292" y="170" width="12" height="76" fill="#D98C2B" stroke="#2F2A25" stroke-width="2.8"/>
+          <rect x="336" y="170" width="12" height="76" fill="#D98C2B" stroke="#2F2A25" stroke-width="2.8"/>
+          <!-- Winding forest road -->
+          <path d="M298 246 Q338 256 364 242 Q396 232 420 248 L420 282 Q382 272 350 284 Q314 294 282 266 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.4"/>
+          <!-- Trees in distance -->
+          <polygon points="354,196 374,132 394,196" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="384,204 402,150 420,204" fill="#7FA05A" stroke="#2F2A25" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Dotted escape route -->
+          <path class="route-dash" d="M54 148 Q56 176 74 188 Q106 208 134 234 Q158 214 178 236 Q216 258 258 254 Q298 250 326 260 Q352 268 372 256" fill="none" stroke="#C2410C" stroke-width="4" stroke-linecap="round"/>
+          <!-- Rolling Kolobok at end of path -->
+          ${kolobokSVG(374, 250, 22, true)}
+        </svg>
+      `,
+
+      hare: () => `
+        <svg viewBox="0 0 420 300" role="img" aria-label="Заяц с длинными ушами и колобок на лесной дороге">
+          <rect x="0" y="0" width="420" height="300" fill="#CFE3F0"/>
+          <!-- Forest backdrop -->
+          <polygon points="24,208 58,92 92,208" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon points="78,208 110,118 142,208" fill="#7FA05A" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon points="316,208 352,96 388,208" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Ground & road -->
+          <rect x="0" y="204" width="420" height="96" fill="#7FA05A" stroke="#2F2A25" stroke-width="2.8"/>
+          <path d="M0 248 Q200 226 420 250 L420 296 Q200 274 0 296 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.4"/>
+          <!-- Hare (distinct long ears) -->
+          <g>
+            <!-- Long upright & tilted ears -->
+            <ellipse cx="268" cy="96" rx="12" ry="44" transform="rotate(-12 268 96)" fill="#EAE3D5" stroke="#2F2A25" stroke-width="3"/>
+            <ellipse cx="268" cy="98" rx="5" ry="28" transform="rotate(-12 268 98)" fill="#E0703A" opacity="0.45"/>
+            <ellipse cx="298" cy="96" rx="12" ry="44" transform="rotate(14 298 96)" fill="#EAE3D5" stroke="#2F2A25" stroke-width="3"/>
+            <ellipse cx="298" cy="98" rx="5" ry="28" transform="rotate(14 298 98)" fill="#E0703A" opacity="0.45"/>
+            <!-- Fluffy tail -->
+            <circle cx="326" cy="232" r="14" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.8"/>
+            <!-- Body -->
+            <ellipse cx="288" cy="212" rx="34" ry="42" fill="#EAE3D5" stroke="#2F2A25" stroke-width="3"/>
+            <!-- Head -->
+            <circle cx="276" cy="156" r="28" fill="#EAE3D5" stroke="#2F2A25" stroke-width="3"/>
+            <!-- Eye & nose -->
+            <circle cx="264" cy="152" r="3.4" fill="#2F2A25"/>
+            <ellipse cx="249" cy="160" rx="4.5" ry="3.2" fill="#E0703A" stroke="#2F2A25" stroke-width="1.8"/>
+            <!-- Paws -->
+            <ellipse cx="252" cy="204" rx="14" ry="8" transform="rotate(-16 252 204)" fill="#EAE3D5" stroke="#2F2A25" stroke-width="2.6"/>
+            <ellipse cx="276" cy="252" rx="22" ry="9" fill="#EAE3D5" stroke="#2F2A25" stroke-width="2.8"/>
+          </g>
+          <!-- Kolobok -->
+          ${kolobokSVG(126, 234, 34, true)}
+        </svg>
+      `,
+
+      wolf: () => `
+        <svg viewBox="0 0 380 230" role="img" aria-label="Серый угловатый Волк на лесной тропе">
+          <rect x="0" y="0" width="380" height="230" fill="#CFE3F0"/>
+          <polygon points="18,164 50,62 82,164" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="286,164 320,56 354,164" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="0" y="160" width="380" height="70" fill="#7FA05A" stroke="#2F2A25" stroke-width="2.6"/>
+          <path d="M0 192 Q190 176 380 196 L380 230 L0 230 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.2"/>
+          <!-- Wolf (grey & angular) -->
+          <g>
+            <!-- Angular tail -->
+            <polygon points="286,144 338,128 326,158 292,162" fill="#7E868C" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Legs -->
+            <polygon points="204,158 216,158 210,204 198,204" fill="#676F75" stroke="#2F2A25" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="266,158 280,158 286,204 272,204" fill="#676F75" stroke="#2F2A25" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Angular torso -->
+            <polygon points="186,120 258,114 294,140 282,166 196,166" fill="#7E868C" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Sharp triangular ears -->
+            <polygon points="178,94 188,60 202,88" fill="#7E868C" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+            <polygon points="198,90 212,58 220,94" fill="#7E868C" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Angular head & long snout -->
+            <polygon points="134,112 178,86 220,94 214,132 164,130" fill="#8E969C" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Nose & yellow eye -->
+            <polygon points="134,112 144,106 144,118" fill="#2F2A25"/>
+            <circle cx="182" cy="105" r="4" fill="#E8A33D" stroke="#2F2A25" stroke-width="1.8"/>
+            <circle cx="181" cy="105" r="1.6" fill="#2F2A25"/>
+          </g>
+          ${kolobokSVG(88, 184, 26, true)}
+        </svg>
+      `,
+
+      bear: () => `
+        <svg viewBox="0 0 380 230" role="img" aria-label="Большой круглый Медведь в лесу">
+          <rect x="0" y="0" width="380" height="230" fill="#CFE3F0"/>
+          <circle cx="62" cy="140" r="42" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.6"/>
+          <circle cx="324" cy="136" r="46" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.6"/>
+          <rect x="0" y="160" width="380" height="70" fill="#7FA05A" stroke="#2F2A25" stroke-width="2.6"/>
+          <path d="M0 192 Q190 176 380 196 L380 230 L0 230 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.2"/>
+          <!-- Bear (big & round) -->
+          <g>
+            <!-- Small round ears -->
+            <circle cx="212" cy="56" r="13" fill="#7A5236" stroke="#2F2A25" stroke-width="2.8"/>
+            <circle cx="268" cy="56" r="13" fill="#7A5236" stroke="#2F2A25" stroke-width="2.8"/>
+            <!-- Huge round body -->
+            <ellipse cx="246" cy="148" rx="64" ry="56" fill="#7A5236" stroke="#2F2A25" stroke-width="3.2"/>
+            <!-- Belly patch -->
+            <ellipse cx="236" cy="156" rx="34" ry="32" fill="#9A6E4D" opacity="0.65"/>
+            <!-- Round head -->
+            <circle cx="240" cy="86" r="36" fill="#7A5236" stroke="#2F2A25" stroke-width="3.2"/>
+            <!-- Snout -->
+            <ellipse cx="222" cy="96" rx="18" ry="13" fill="#C49A74" stroke="#2F2A25" stroke-width="2.4"/>
+            <ellipse cx="214" cy="91" rx="6" ry="4.2" fill="#2F2A25"/>
+            <!-- Eyes -->
+            <circle cx="226" cy="78" r="3.2" fill="#2F2A25"/>
+            <circle cx="246" cy="78" r="3.2" fill="#2F2A25"/>
+            <!-- Round paws -->
+            <ellipse cx="196" cy="152" rx="18" ry="12" transform="rotate(-18 196 152)" fill="#68432A" stroke="#2F2A25" stroke-width="2.8"/>
+            <ellipse cx="218" cy="198" rx="22" ry="11" fill="#68432A" stroke="#2F2A25" stroke-width="2.8"/>
+            <ellipse cx="272" cy="198" rx="22" ry="11" fill="#68432A" stroke="#2F2A25" stroke-width="2.8"/>
+          </g>
+          ${kolobokSVG(88, 184, 26, true)}
+        </svg>
+      `,
+
+      fox: () => `
+        <svg viewBox="0 0 420 300" role="img" aria-label="Хитрая Лиса с прищуренными глазами разговаривает с колобком">
+          <rect x="0" y="0" width="420" height="300" fill="#CFE3F0"/>
+          <polygon points="30,204 66,94 102,204" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon points="326,204 362,88 398,204" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="0" y="200" width="420" height="100" fill="#7FA05A" stroke="#2F2A25" stroke-width="2.8"/>
+          <path d="M0 246 Q210 226 420 248 L420 300 L0 300 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.4"/>
+          <!-- Fox (pointed ears, narrowed sly squinting eyes, fluffy tail) -->
+          <g>
+            <!-- Fluffy tail with cream tip -->
+            <path d="M294 234 Q366 238 380 178 Q350 166 320 198 Q304 214 294 234 Z" fill="#C2410C" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M352 178 Q372 174 380 178 Q374 198 358 206 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Seated body -->
+            <path d="M232 252 Q238 176 276 172 Q314 176 312 252 Z" fill="#E0703A" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+            <!-- White chest bib -->
+            <path d="M248 182 Q264 218 256 244 Q240 222 248 182 Z" fill="#FBF6EC"/>
+            <!-- Pointed ears -->
+            <polygon points="240,126 246,78 270,116" fill="#C2410C" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="274,116 298,80 302,128" fill="#C2410C" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Sleek pointed head -->
+            <polygon points="184,154 240,116 300,124 294,168 232,172" fill="#E0703A" stroke="#2F2A25" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Cream cheek -->
+            <path d="M188 154 L232 170 L282 166 L242 152 Z" fill="#FBF6EC"/>
+            <!-- Black nose tip -->
+            <circle cx="185" cy="153" r="5" fill="#2F2A25"/>
+            <!-- Narrowed, sly squinting eyes -->
+            <path d="M234 140 Q246 134 258 141" fill="none" stroke="#2F2A25" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M236 142 L254 142" stroke="#2F2A25" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M266 141 Q276 135 286 142" fill="none" stroke="#2F2A25" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Sly smile -->
+            <path d="M210 162 Q226 168 242 161" fill="none" stroke="#2F2A25" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          ${kolobokSVG(114, 232, 34, true)}
+        </svg>
+      `,
+
+      catch: () => `
+        <svg viewBox="0 0 420 320" role="img" aria-label="Лиса и большое слово АМ">
+          <rect x="0" y="0" width="420" height="320" fill="#FBF6EC"/>
+          <!-- Quiet soft backdrop circle -->
+          <circle cx="210" cy="168" r="126" fill="#EFE5D1" stroke="#2F2A25" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <!-- Big typographic АМ! burst -->
+          <path d="M98 112 L124 88 L152 104 L182 78 L210 102 L242 80 L268 106 L300 92 L292 126 L320 144 L286 160 L294 188 L254 176 L218 192 L188 174 L144 186 L148 158 L108 148 L128 128 Z" fill="#FFFDF8" stroke="#C2410C" stroke-width="3.2" stroke-linejoin="round"/>
+          <text x="210" y="152" text-anchor="middle" font-family="Caveat, Georgia, serif" font-size="68" font-weight="700" fill="#C2410C" letter-spacing="3">АМ!</text>
+          <!-- Calm fox silhouette below, eyes closed -->
+          <g transform="translate(0, 14)">
+            <polygon points="172,226 180,192 200,218" fill="#C2410C" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+            <polygon points="220,218 240,192 248,226" fill="#C2410C" stroke="#2F2A25" stroke-width="2.8" stroke-linejoin="round"/>
+            <ellipse cx="210" cy="244" rx="48" ry="30" fill="#E0703A" stroke="#2F2A25" stroke-width="3"/>
+            <path d="M188 242 Q196 248 204 242" fill="none" stroke="#2F2A25" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M216 242 Q224 248 232 242" fill="none" stroke="#2F2A25" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="210" cy="254" r="4.5" fill="#2F2A25"/>
+            <path d="M198 262 Q210 269 222 262" fill="none" stroke="#2F2A25" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `,
+
+      discuss: () => `
+        <svg viewBox="0 0 420 300" role="img" aria-label="Тихая лесная тропинка на закате">
+          <rect x="0" y="0" width="420" height="300" fill="#CFE3F0"/>
+          <!-- Warm sun -->
+          <circle cx="210" cy="144" r="52" fill="#E8A33D" stroke="#2F2A25" stroke-width="3"/>
+          <!-- Rolling hills -->
+          <path d="M0 198 Q105 154 210 186 Q315 152 420 194 L420 300 L0 300 Z" fill="#7FA05A" stroke="#2F2A25" stroke-width="3"/>
+          <!-- Trees -->
+          <polygon points="44,196 72,118 100,196" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="320,196 348,118 376,196" fill="#4E6B3A" stroke="#2F2A25" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Path leading into horizon -->
+          <path d="M196 184 Q202 222 146 300 L274 300 Q222 222 224 184 Z" fill="#FBF6EC" stroke="#2F2A25" stroke-width="2.6"/>
+          <!-- Decorative folk flower sprigs -->
+          <circle cx="76" cy="246" r="10" fill="#E0703A" stroke="#2F2A25" stroke-width="2.2"/>
+          <circle cx="76" cy="246" r="4" fill="#E8A33D"/>
+          <circle cx="344" cy="246" r="10" fill="#E0703A" stroke="#2F2A25" stroke-width="2.2"/>
+          <circle cx="344" cy="246" r="4" fill="#E8A33D"/>
+        </svg>
+      `
+    };
+
+    const MUSIC_NOTES_SVG = `
+      <svg class="song-notes-icon" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M11 20V7l11-2v12" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8" cy="20.5" r="3.4" fill="#E8A33D" stroke="#2F2A25" stroke-width="2"/>
+        <circle cx="19" cy="17.5" r="3.4" fill="#E8A33D" stroke="#2F2A25" stroke-width="2"/>
+      </svg>
+    `;
+
+    const SPEAKER_SVG = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#E8A33D"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        <path d="M19 5.5a9.5 9.5 0 0 1 0 13"/>
+      </svg>
+    `;
+
+    // =========================================================================
+    // 3. STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'kolobok_digital_book_page';
+    let currentPage = loadSavedPage();
+    let ruVoice = null;
+    let voicesChecked = false;
+    let speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+
+    // Audio playback state
+    let playMode = 'idle'; // 'idle' | 'playing' | 'paused'
+    let activeAudioEl = null;
+    let activeSongId = null;
+    let speakSessionId = 0;
+    const missingAudioFiles = new Set();
+
+    let lastFocusedBeforeModal = null;
+    let lastGlossTrigger = null;
+
+    function loadSavedPage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const idx = parseInt(raw, 10);
+        if (!Number.isNaN(idx) && idx >= 0 && idx < PAGES.length) return idx;
+      } catch (e) { /* localStorage unavailable */ }
+      return 0;
+    }
+
+    function saveCurrentPage(idx) {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(idx));
+      } catch (e) { /* localStorage unavailable */ }
+    }
+
+    // =========================================================================
+    // 4. SPEECH SYNTHESIS & OPTIONAL MP3 ENGINE
+    // =========================================================================
+    function refreshRussianVoice() {
+      if (!speechSupported) {
+        voicesChecked = true;
+        updateVoiceHintUI();
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      if (voices && voices.length > 0) {
+        voicesChecked = true;
+        ruVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ru')) || null;
+        updateVoiceHintUI();
+      }
+    }
+
+    if (speechSupported) {
+      refreshRussianVoice();
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', refreshRussianVoice);
+      } else {
+        window.speechSynthesis.onvoiceschanged = refreshRussianVoice;
+      }
+      // Fallback check if browser never fires voiceschanged
+      setTimeout(() => {
+        if (!voicesChecked) {
+          voicesChecked = true;
+          refreshRussianVoice();
+          updateVoiceHintUI();
+        }
+      }, 700);
+    }
+
+    function updateVoiceHintUI() {
+      const hints = document.querySelectorAll('.voice-hint');
+      const showHint = !speechSupported || (voicesChecked && !ruVoice);
+      hints.forEach((el) => {
+        el.hidden = !showHint;
+      });
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.is-speaking').forEach((el) => {
+        el.classList.remove('is-speaking');
+        el.removeAttribute('aria-live');
+      });
+      document.querySelectorAll('.song-card.is-singing').forEach((el) => {
+        el.classList.remove('is-singing');
+      });
+      document.querySelectorAll('.song-btn').forEach((btn) => {
+        btn.textContent = '▶ Спой';
+        btn.setAttribute('aria-label', 'Прослушать песенку колобка');
+      });
+    }
+
+    function updateAudioButtonsUI() {
+      const playBtn = document.querySelector('[data-audio="play"]');
+      const pauseBtn = document.querySelector('[data-audio="pause"]');
+      const stopBtn = document.querySelector('[data-audio="stop"]');
+      if (!playBtn || !pauseBtn || !stopBtn) return;
+
+      playBtn.classList.toggle('is-active', playMode === 'playing' && !activeSongId);
+      pauseBtn.classList.toggle('is-active', playMode === 'paused' && !activeSongId);
+      pauseBtn.disabled = playMode === 'idle';
+      stopBtn.disabled = playMode === 'idle';
+    }
+
+    function stopAudio() {
+      speakSessionId += 1;
+      activeSongId = null;
+      playMode = 'idle';
+
+      if (activeAudioEl) {
+        try {
+          activeAudioEl.pause();
+          activeAudioEl.currentTime = 0;
+        } catch (e) { /* ignore */ }
+        activeAudioEl = null;
+      }
+
+      if (speechSupported) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) { /* ignore */ }
+      }
+
+      clearHighlights();
+      updateAudioButtonsUI();
+    }
+
+    // Try audio/page-N.mp3 first; if absent, synthesize sentence by sentence
+    function playPageNarration() {
+      // Resume if paused
+      if (playMode === 'paused' && !activeSongId) {
+        if (activeAudioEl) {
+          activeAudioEl.play().catch(() => {});
+          playMode = 'playing';
+          updateAudioButtonsUI();
+          return;
+        }
+        if (speechSupported && window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          playMode = 'playing';
+          updateAudioButtonsUI();
+          return;
+        }
+      }
+
+      stopAudio();
+      const session = speakSessionId;
+      const pageNum = PAGES[currentPage].id;
+      const audioPath = `audio/page-${pageNum}.mp3`;
+
+      if (!missingAudioFiles.has(audioPath)) {
+        const audio = new Audio();
+        let settled = false;
+
+        const fallbackToTTS = () => {
+          if (settled || session !== speakSessionId) return;
+          settled = true;
+          missingAudioFiles.add(audioPath);
+          speakPageSentences(session);
+        };
+
+        const timer = setTimeout(fallbackToTTS, 450);
+
+        audio.addEventListener('canplaythrough', () => {
+          if (settled || session !== speakSessionId) return;
+          settled = true;
+          clearTimeout(timer);
+          activeAudioEl = audio;
+          playMode = 'playing';
+          updateAudioButtonsUI();
+          audio.play().catch(fallbackToTTS);
+        }, { once: true });
+
+        audio.addEventListener('error', () => {
+          clearTimeout(timer);
+          fallbackToTTS();
+        }, { once: true });
+
+        audio.addEventListener('ended', () => {
+          if (session === speakSessionId) stopAudio();
+        }, { once: true });
+
+        audio.preload = 'auto';
+        audio.src = audioPath;
+      } else {
+        speakPageSentences(session);
+      }
+    }
+
+    function speakPageSentences(session) {
+      if (!speechSupported) {
+        updateVoiceHintUI();
+        return;
+      }
+      refreshRussianVoice();
+
+      const items = collectPageNarrationItems();
+      if (!items.length) return;
+
+      playMode = 'playing';
+      updateAudioButtonsUI();
+
+      let idx = 0;
+      const speakNext = () => {
+        if (session !== speakSessionId) return;
+        if (idx >= items.length) {
+          stopAudio();
+          return;
+        }
+        const item = items[idx];
+        const utt = new SpeechSynthesisUtterance(item.text);
+        utt.lang = ruVoice ? ruVoice.lang : 'ru-RU';
+        if (ruVoice) utt.voice = ruVoice;
+        utt.rate = item.isSong ? 1.06 : 0.95;
+        utt.pitch = item.isSong ? 1.12 : 1.0;
+
+        utt.onstart = () => {
+          if (session !== speakSessionId) return;
+          clearHighlights();
+          if (item.el) {
+            item.el.classList.add('is-speaking');
+            item.el.setAttribute('aria-live', 'polite');
+          }
+        };
+
+        utt.onend = () => {
+          if (session !== speakSessionId) return;
+          idx += 1;
+          speakNext();
+        };
+
+        utt.onerror = () => {
+          if (session !== speakSessionId) return;
+          stopAudio();
+        };
+
+        window.speechSynthesis.speak(utt);
+      };
+
+      speakNext();
+    }
+
+    function collectPageNarrationItems() {
+      const page = PAGES[currentPage];
+      if (page.type === 'cover') {
+        return page.narration.map((text) => ({ text, el: null, isSong: false }));
+      }
+      const nodes = Array.from(document.querySelectorAll('#spread [data-speak-text]'));
+      return nodes.map((el) => ({
+        text: el.dataset.speakText,
+        el,
+        isSong: el.dataset.isSong === 'true'
+      }));
+    }
+
+    function pauseAudio() {
+      if (playMode !== 'playing') return;
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        playMode = 'paused';
+        updateAudioButtonsUI();
+        return;
+      }
+      if (speechSupported && window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        playMode = 'paused';
+        updateAudioButtonsUI();
+      }
+    }
+
+    function playRefrain(songId, btnEl) {
+      if (activeSongId === songId && playMode === 'playing') {
+        stopAudio();
+        return;
+      }
+      stopAudio();
+      if (!speechSupported) {
+        updateVoiceHintUI();
+        return;
+      }
+      refreshRussianVoice();
+
+      const card = document.querySelector(`[data-song-card="${songId}"]`);
+      if (!card) return;
+      const lineEls = Array.from(card.querySelectorAll('.song-line'));
+      if (!lineEls.length) return;
+
+      const session = speakSessionId;
+      activeSongId = songId;
+      playMode = 'playing';
+      card.classList.add('is-singing');
+      if (btnEl) {
+        btnEl.textContent = '■ Стоп';
+        btnEl.setAttribute('aria-label', 'Остановить песенку колобка');
+      }
+      updateAudioButtonsUI();
+
+      let idx = 0;
+      const singNext = () => {
+        if (session !== speakSessionId) return;
+        if (idx >= lineEls.length) {
+          stopAudio();
+          return;
+        }
+        const el = lineEls[idx];
+        const utt = new SpeechSynthesisUtterance(el.dataset.speakText);
+        utt.lang = ruVoice ? ruVoice.lang : 'ru-RU';
+        if (ruVoice) utt.voice = ruVoice;
+        utt.rate = 1.06;
+        utt.pitch = 1.12;
+
+        utt.onstart = () => {
+          if (session !== speakSessionId) return;
+          lineEls.forEach((n) => {
+            n.classList.remove('is-speaking');
+            n.removeAttribute('aria-live');
+          });
+          el.classList.add('is-speaking');
+          el.setAttribute('aria-live', 'polite');
+        };
+
+        utt.onend = () => {
+          if (session !== speakSessionId) return;
+          idx += 1;
+          singNext();
+        };
+
+        utt.onerror = () => {
+          if (session !== speakSessionId) return;
+          stopAudio();
+        };
+
+        window.speechSynthesis.speak(utt);
+      };
+
+      singNext();
+    }
+
+    // =========================================================================
+    // 5. RENDERING HELPERS
+    // =========================================================================
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Insert inline "i" glossary buttons right after obscure words without altering text
+    function injectGlossaryButtons(text, glossWords) {
+      let html = escapeHTML(text);
+      if (!glossWords || !glossWords.length) return html;
+      glossWords.forEach((word) => {
+        if (!GLOSSARY[word]) return;
+        const safeWord = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(${safeWord})`, 'i');
+        html = html.replace(
+          re,
+          `$1<button type="button" class="gloss-btn" data-gloss="${escapeHTML(word)}" aria-label="Пояснение слова «${escapeHTML(word)}»">i</button>`
+        );
+      });
+      return html;
+    }
+
+    function renderSentencesHTML(sentences, glossWords) {
+      return sentences
+        .map((s) => `<span class="sentence" data-speak-text="${escapeHTML(s)}">${injectGlossaryButtons(s, glossWords)}</span>`)
+        .join(' ');
+    }
+
+    function renderIllustrationHTML(key, caption) {
+      const svgFn = ILLUSTRATIONS[key];
+      const svg = svgFn ? svgFn() : '';
+      return `
+        <figure class="illus-frame" style="margin:0;">
+          ${svg}
+          <button type="button" class="zoom-btn" data-zoom="${escapeHTML(key)}" data-caption="${escapeHTML(caption)}" aria-label="Увеличить иллюстрацию: ${escapeHTML(caption)}">+</button>
+        </figure>
+      `;
+    }
+
+    function renderSongCardHTML(songId, lines, glossWords) {
+      const linesHTML = lines
+        .map((line) => `<span class="song-line" data-is-song="true" data-speak-text="${escapeHTML(line)}">${injectGlossaryButtons(line, glossWords)}</span>`)
+        .join('');
+      return `
+        <div class="song-card" data-song-card="${escapeHTML(songId)}">
+          <div class="song-header">
+            <h3 class="song-title">${MUSIC_NOTES_SVG}Песенка колобка</h3>
+            <button type="button" class="song-btn" data-play-song="${escapeHTML(songId)}" aria-label="Прослушать песенку колобка">▶ Спой</button>
+          </div>
+          <p class="song-lyrics">${linesHTML}</p>
+        </div>
+      `;
+    }
+
+    function renderAudioBarHTML() {
+      const hideHint = speechSupported && (!voicesChecked || Boolean(ruVoice));
+      return `
+        <div class="audio-bar">
+          <div class="audio-group" role="group" aria-label="Озвучка страницы">
+            <span class="audio-icon-label">${SPEAKER_SVG}</span>
+            <button type="button" class="audio-btn" data-audio="play" aria-label="Читать вслух"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg></button>
+            <button type="button" class="audio-btn" data-audio="pause" aria-label="Пауза" disabled><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
+            <button type="button" class="audio-btn" data-audio="stop" aria-label="Остановить чтение" disabled><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+          </div>
+          <span class="voice-hint" ${hideHint ? 'hidden' : ''}>В системе нет русского голоса — включите его в настройках ОС</span>
+        </div>
+      `;
+    }
+
+    function renderBlockHTML(block) {
+      if (block.kind === 'card') {
+        return `<div class="story-card">${renderSentencesHTML(block.sentences, block.glossWords)}</div>`;
+      }
+      if (block.kind === 'quiet-card') {
+        return `<div class="story-card story-card--quiet">${renderSentencesHTML(block.sentences, block.glossWords)}</div>`;
+      }
+      if (block.kind === 'bubble') {
+        return `<div class="speech-bubble">${renderSentencesHTML(block.sentences, block.glossWords)}</div>`;
+      }
+      if (block.kind === 'bubble-reply') {
+        return `<div class="speech-bubble speech-bubble--reply">${renderSentencesHTML(block.sentences, block.glossWords)}</div>`;
+      }
+      if (block.kind === 'bubble-fox') {
+        return `<div class="speech-bubble speech-bubble--fox">${renderSentencesHTML(block.sentences, block.glossWords)}</div>`;
+      }
+      if (block.kind === 'song') {
+        return renderSongCardHTML(block.songId, block.lines, block.glossWords);
+      }
+      return '';
+    }
+
+    function buildPageSides(page) {
+      let leftHTML = '';
+      let rightHTML = '';
+      let rightClass = 'page-side page-right';
+
+      if (page.type === 'cover') {
+        leftHTML = renderIllustrationHTML(page.illustration, page.caption);
+        rightHTML = `
+          <h1 class="cover-title">${escapeHTML(page.title)}</h1>
+          <p class="cover-subtitle">${escapeHTML(page.subtitle)}</p>
+          ${renderAudioBarHTML()}
+        `;
+        rightClass += ' cover-right';
+      } else if (page.type === 'story' || page.type === 'catch') {
+        leftHTML = renderIllustrationHTML(page.illustration, page.caption);
+        rightHTML = page.blocks.map(renderBlockHTML).join('') + renderAudioBarHTML();
+      } else if (page.type === 'hare') {
+        leftHTML =
+          renderIllustrationHTML(page.illustration, page.caption) +
+          page.blocks.slice(0, 3).map(renderBlockHTML).join('');
+        rightHTML =
+          page.blocks.slice(3).map(renderBlockHTML).join('') +
+          renderAudioBarHTML();
+      } else if (page.type === 'wolf-bear') {
+        leftHTML = `
+          <div class="story-card">${renderSentencesHTML(page.introSentences)}</div>
+          ${renderIllustrationHTML(page.wolf.illustration, page.wolf.caption)}
+          ${renderSongCardHTML(page.wolf.songId, page.wolf.lines)}
+        `;
+        rightHTML = `
+          ${renderIllustrationHTML(page.bear.illustration, page.bear.caption)}
+          ${renderSongCardHTML(page.bear.songId, page.bear.lines)}
+          ${renderAudioBarHTML()}
+        `;
+      } else if (page.type === 'fox') {
+        leftHTML =
+          renderIllustrationHTML(page.illustration, page.caption) +
+          page.blocks.slice(0, 3).map(renderBlockHTML).join('');
+        rightHTML =
+          page.blocks.slice(3).map(renderBlockHTML).join('') +
+          renderAudioBarHTML();
+      } else if (page.type === 'discuss') {
+        leftHTML = renderIllustrationHTML(page.illustration, page.caption);
+        const qList = page.questions
+          .map((q, i) => `
+            <li class="discuss-item">
+              <span class="discuss-num" aria-hidden="true">${i + 1}.</span>
+              <span class="sentence" data-speak-text="${escapeHTML(q)}">${escapeHTML(q)}</span>
+            </li>
+          `)
+          .join('');
+        rightHTML = `
+          <h2 class="page-heading"><span class="sentence" data-speak-text="${escapeHTML(page.heading)}">${escapeHTML(page.heading)}</span></h2>
+          <ol class="discuss-list">${qList}</ol>
+          <div class="proverb-card"><span class="sentence" data-speak-text="${escapeHTML(page.proverb)}">${escapeHTML(page.proverb)}</span></div>
+          ${renderAudioBarHTML()}
+        `;
+      }
+
+      return { leftHTML, rightHTML, rightClass };
+    }
+
+    // =========================================================================
+    // 6. MAIN RENDER & NAVIGATION
+    // =========================================================================
+    const spreadEl = document.getElementById('spread');
+    const pageLeftEl = document.getElementById('pageLeft');
+    const pageRightEl = document.getElementById('pageRight');
+    const spiralSpineEl = document.getElementById('spiralSpine');
+    const tabsRailEl = document.getElementById('tabsRail');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageCounterEl = document.getElementById('pageCounter');
+    const glossPopoverEl = document.getElementById('glossPopover');
+    const glossWordEl = document.getElementById('glossWord');
+    const glossTextEl = document.getElementById('glossText');
+    const glossCloseBtn = document.getElementById('glossClose');
+    const zoomModalEl = document.getElementById('zoomModal');
+    const zoomCanvasEl = document.getElementById('zoomCanvas');
+    const zoomCaptionEl = document.getElementById('zoomCaption');
+    const zoomCloseBtn = document.getElementById('zoomClose');
+    const printBookEl = document.getElementById('printBook');
+
+    function buildSpiralRings() {
+      let html = '';
+      for (let i = 0; i < 14; i++) {
+        html += '<div class="spiral-ring"><span class="spiral-wire"></span></div>';
+      }
+      spiralSpineEl.innerHTML = html;
+    }
+
+    function renderTabs() {
+      tabsRailEl.innerHTML = PAGES.map((p, idx) => `
+        <button
+          type="button"
+          class="index-tab${idx === currentPage ? ' is-active' : ''}"
+          style="--tab-color:${p.tabColor};--tab-ink:${p.tabInk || '#2F2A25'};"
+          data-goto="${idx}"
+          aria-label="Страница ${p.id}: ${escapeHTML(p.tabLabel)}"
+          ${idx === currentPage ? 'aria-current="page"' : ''}
+        >
+          <span class="tab-num">${p.id}</span>
+          <span class="tab-label">${escapeHTML(p.tabLabel)}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderCurrentPage(animate = false) {
+      stopAudio();
+      closeGlossary();
+
+      const page = PAGES[currentPage];
+      const { leftHTML, rightHTML, rightClass } = buildPageSides(page);
+
+      pageLeftEl.innerHTML = leftHTML;
+      pageRightEl.className = rightClass;
+      pageRightEl.innerHTML = rightHTML;
+
+      if (animate) {
+        spreadEl.classList.remove('is-turning');
+        void spreadEl.offsetWidth;
+        spreadEl.classList.add('is-turning');
+      }
+
+      pageCounterEl.textContent = `Страница ${currentPage + 1} из ${PAGES.length}`;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === PAGES.length - 1;
+
+      renderTabs();
+      updateVoiceHintUI();
+      saveCurrentPage(currentPage);
+    }
+
+    function goToPage(idx) {
+      const clamped = Math.max(0, Math.min(PAGES.length - 1, idx));
+      if (clamped === currentPage) return;
+      currentPage = clamped;
+      renderCurrentPage(true);
+    }
+
+    function buildPrintVersion() {
+      printBookEl.innerHTML = PAGES.map((page) => {
+        const { leftHTML, rightHTML } = buildPageSides(page);
+        return `<article class="print-sheet">${leftHTML}${rightHTML}</article>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. POPOVER & ZOOM MODAL
+    // =========================================================================
+    function openGlossary(word, triggerBtn) {
+      const gloss = GLOSSARY[word.toLowerCase()];
+      if (!gloss) return;
+      lastGlossTrigger = triggerBtn;
+      glossWordEl.textContent = word;
+      glossTextEl.textContent = gloss;
+      glossPopoverEl.hidden = false;
+
+      const rect = triggerBtn.getBoundingClientRect();
+      const popRect = glossPopoverEl.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - popRect.height - 12, Math.max(12, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - popRect.width - 12, Math.max(12, rect.left - popRect.width / 2 + rect.width / 2));
+      glossPopoverEl.style.top = `${top}px`;
+      glossPopoverEl.style.left = `${left}px`;
+      glossCloseBtn.focus();
+    }
+
+    function closeGlossary() {
+      if (glossPopoverEl.hidden) return;
+      glossPopoverEl.hidden = true;
+      if (lastGlossTrigger && document.body.contains(lastGlossTrigger)) {
+        lastGlossTrigger.focus();
+      }
+      lastGlossTrigger = null;
+    }
+
+    function openZoom(illusKey, caption, triggerBtn) {
+      const svgFn = ILLUSTRATIONS[illusKey];
+      if (!svgFn) return;
+      closeGlossary();
+      lastFocusedBeforeModal = triggerBtn;
+      zoomCanvasEl.innerHTML = svgFn();
+      zoomCaptionEl.textContent = caption || '';
+      zoomModalEl.hidden = false;
+      zoomCloseBtn.focus();
+    }
+
+    function closeZoom() {
+      if (zoomModalEl.hidden) return;
+      zoomModalEl.hidden = true;
+      zoomCanvasEl.innerHTML = '';
+      if (lastFocusedBeforeModal && document.body.contains(lastFocusedBeforeModal)) {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS (clicks, keyboard, touch swipe)
+    // =========================================================================
+    prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+    nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+
+    tabsRailEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-goto]');
+      if (!btn) return;
+      goToPage(parseInt(btn.dataset.goto, 10));
+    });
+
+    spreadEl.addEventListener('click', (e) => {
+      const audioBtn = e.target.closest('[data-audio]');
+      if (audioBtn) {
+        const action = audioBtn.dataset.audio;
+        if (action === 'play') playPageNarration();
+        else if (action === 'pause') pauseAudio();
+        else if (action === 'stop') stopAudio();
+        return;
+      }
+
+      const songBtn = e.target.closest('[data-play-song]');
+      if (songBtn) {
+        playRefrain(songBtn.dataset.playSong, songBtn);
+        return;
+      }
+
+      const zoomBtn = e.target.closest('[data-zoom]');
+      if (zoomBtn) {
+        openZoom(zoomBtn.dataset.zoom, zoomBtn.dataset.caption, zoomBtn);
+        return;
+      }
+
+      const glossBtn = e.target.closest('[data-gloss]');
+      if (glossBtn) {
+        e.stopPropagation();
+        openGlossary(glossBtn.dataset.gloss, glossBtn);
+      }
+    });
+
+    glossCloseBtn.addEventListener('click', closeGlossary);
+    zoomCloseBtn.addEventListener('click', closeZoom);
+
+    zoomModalEl.addEventListener('click', (e) => {
+      if (e.target === zoomModalEl) closeZoom();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!glossPopoverEl.hidden && !glossPopoverEl.contains(e.target) && !e.target.closest('[data-gloss]')) {
+        closeGlossary();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!zoomModalEl.hidden) {
+          closeZoom();
+          return;
+        }
+        if (!glossPopoverEl.hidden) {
+          closeGlossary();
+          return;
+        }
+      }
+      if (!zoomModalEl.hidden) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToPage(currentPage - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToPage(currentPage + 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToPage(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToPage(PAGES.length - 1);
+      }
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    spreadEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    spreadEl.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        if (dx < 0) goToPage(currentPage + 1);
+        else goToPage(currentPage - 1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('beforeunload', stopAudio);
+
+    // Initialize book
+    buildSpiralRings();
+    renderCurrentPage(false);
+    buildPrintVersion();
+  </script>
+</body>
+</html>

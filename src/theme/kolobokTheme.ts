@@ -1,0 +1,103 @@
+import { defineTheme } from '@astryxdesign/core/theme';
+import { butterTheme } from '@astryxdesign/theme-butter/built';
+
+export const kolobokTheme = defineTheme({
+  name: 'kolobok',
+  extends: butterTheme,
+  color: {
+    accent: '#B93815',
+    neutralStyle: 'warm',
+    contrast: 'standard',
+  },
+  typography: {
+    scale: { base: 16, ratio: 1.2 },
+    body: {
+      family: 'PT Serif',
+      fallbacks: 'Georgia, "Times New Roman", serif',
+    },
+    heading: {
+      family: 'Cormorant Garamond',
+      fallbacks: '"PT Serif", Georgia, serif',
+      weight: 'bold',
+      weights: { 1: 'bold', 2: 'bold', 3: 'semibold' },
+    },
+  },
+  radius: { base: 4, multiplier: 1.2 },
+  motion: {
+    tempo: 1.0,
+    character: 'expressive',
+    fast: 175,
+    medium: 420,
+    slow: 840,
+    ratio: 0.72,
+  },
+  tokens: {
+    '--color-accent': ['#B93815', '#E06B3B'],
+    '--color-on-accent': ['#FFFDF7', '#1C140E'],
+    '--color-background-body': ['#C69C6D', '#231A14'],
+    '--color-background-surface': ['#FBF5E8', '#2B2019'],
+    '--color-background-card': ['#FFFDF7', '#352820'],
+    '--color-background-popover': ['#FFFDF7', '#352820'],
+    '--color-background-muted': ['#EFE3CA', '#3E3026'],
+    '--color-text-primary': ['#2D221A', '#F4EBDA'],
+    '--color-text-secondary': ['#5E4B3C', '#C9B8A3'],
+    '--color-text-accent': ['#9E2E10', '#F08C5B'],
+    '--color-border': ['#CBB594', '#554336'],
+    '--color-border-emphasized': ['#4A3527', '#D9C4A7'],
+    '--focus-outline-color': 'var(--color-accent)',
+    '--focus-outline-width': '3px',
+    '--focus-outline-offset': '2px',
+  },
+  localTokens: {
+    '--book-desk-light': '#D9B68A',
+    '--book-desk-mid': '#B68A5C',
+    '--book-desk-deep': '#8B623B',
+    '--book-cover-crimson': '#A23820',
+    '--book-cover-edge': '#6B1F0F',
+    '--book-gold-foil': '#E4B85A',
+    '--book-gold-muted': '#A67A34',
+    '--book-paper': '#FBF4E4',
+    '--book-paper-bright': '#FFFDF7',
+    '--book-paper-warm': '#F2E6CC',
+    '--book-paper-edge': '#DFCA9F',
+    '--book-paper-edge-dark': '#BDA374',
+    '--book-ink': '#2D221A',
+    '--book-ink-muted': '#5E4B3C',
+    '--book-ink-rule': 'rgba(74, 53, 39, 0.24)',
+    '--book-dough': '#E8A33D',
+    '--book-dough-deep': '#C97A1B',
+    '--book-blush': '#E0703A',
+    '--book-sky': '#CFE3F0',
+    '--book-forest': '#7FA05A',
+    '--book-forest-deep': '#4B6B39',
+    '--book-vermilion': '#B93815',
+    '--book-highlight': 'rgba(232, 163, 61, 0.42)',
+    '--book-card-bg': 'rgba(255, 253, 247, 0.88)',
+    '--book-bubble-bg': 'rgba(255, 246, 224, 0.94)',
+    '--book-bubble-reply-bg': 'rgba(235, 245, 250, 0.94)',
+    '--book-bubble-fox-bg': 'rgba(255, 240, 228, 0.94)',
+    '--book-song-start': 'rgba(255, 247, 224, 0.96)',
+    '--book-song-end': 'rgba(252, 234, 192, 0.96)',
+  },
+  components: {
+    button: {
+      base: {
+        borderRadius: 'var(--radius-sm)',
+        fontWeight: 'var(--font-weight-semibold)',
+      },
+      'variant:secondary': {
+        backgroundColor: '#FFFDF7',
+        color: '#2D221A',
+        borderColor: '#9A7D5E',
+      },
+      'variant:ghost': {
+        color: '#9E2E10',
+      },
+    },
+    card: {
+      base: {
+        borderRadius: 'var(--radius-md)',
+      },
+    },
+  },
+});

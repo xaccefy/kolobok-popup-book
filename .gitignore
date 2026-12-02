@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.tts_cache/
+.vercel/
+kolobok-audiobook-mp3s.zip
+*.log
